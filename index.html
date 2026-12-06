@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-tier="higher">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St Romero's Seismic Waves Lab — AQA GCSE Physics (8463)</title>
+<style>
+  :root {
+    --bg: #0b0b0e;
+    --surface: #141419;
+    --surface-2: #1d1d25;
+    --surface-3: #262632;
+    --border: #323242;
+    --text: #f4f4f6;
+    --text-muted: #a6a6b8;
+    --accent: #dc2626;
+    --accent-bright: #ef4444;
+    --accent-dark: #991b1b;
+    --accent-soft: rgba(220, 38, 38, 0.16);
+    --p-color: #38bdf8;
+    --s-color: #fb7185;
+    --ok: #22c55e;
+    --ok-soft: rgba(34, 197, 94, 0.16);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --err: #ef4444;
+    --err-soft: rgba(239, 68, 68, 0.18);
+    --radius: 12px;
+    --shadow: 0 8px 28px rgba(0,0,0,0.45);
+    --base-font: 15px;
+  }
+  [data-theme="light"] {
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef0f4;
+    --border: #d1d5db;
+    --text: #111116;
+    --text-muted: #4b5563;
+    --accent: #b91c1c;
+    --accent-bright: #dc2626;
+    --accent-dark: #7f1d1d;
+    --accent-soft: rgba(185, 28, 28, 0.10);
+    --p-color: #0284c7;
+    --s-color: #e11d48;
+    --ok: #15803d;
+    --ok-soft: rgba(21, 128, 61, 0.12);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.12);
+    --err: #dc2626;
+    --err-soft: rgba(220, 38, 38, 0.12);
+    --shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+  body.presenter { --base-font: 19px; }
+  body.presenter .hide-presenter { display: none !important; }
+  body.presenter .container { max-width: 1540px; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: var(--base-font);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Header & Controls */
+  header.topbar {
+    background: linear-gradient(135deg, #09090b 0%, #1c0808 55%, #7f1d1d 100%);
+    color: #fff;
+    border-bottom: 3px solid var(--accent-bright);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+  }
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.7rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.75rem; }
+  .crest {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--accent);
+    border: 2px solid #fff;
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 1.15rem; letter-spacing: 0.5px;
+    box-shadow: 0 0 14px rgba(239,68,68,0.5);
+  }
+  .brand h1 { font-size: 1.2rem; line-height: 1.15; letter-spacing: 0.2px; }
+  .brand small { display: block; font-size: 0.76rem; color: #fca5a5; font-weight: 600; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent-bright); transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent-bright); }
+  .btn-primary:hover { background: var(--accent-bright); }
+  .btn-dark { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.22); }
+  .btn-dark:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
+  .btn-dark.active { background: var(--accent); border-color: #fca5a5; }
+  .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-warn { background: var(--warn); color: #111; border-color: var(--warn); }
+  .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.8rem; }
+
+  /* Mastery bar */
+  .mastery-strip {
+    background: rgba(0,0,0,0.45);
+    padding: 0.32rem 1rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .mastery-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; gap: 0.8rem; font-size: 0.8rem;
+  }
+  .progress-track {
+    flex: 1; height: 9px; background: rgba(255,255,255,0.15);
+    border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+    transition: width 0.35s ease;
+  }
+
+  /* Navigation tabs */
+  nav.tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tabs-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; gap: 0.25rem; padding: 0.45rem 1rem 0;
+  }
+  .tab-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    padding: 0.65rem 1rem; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; border-bottom: 3px solid transparent;
+    white-space: nowrap; transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent-bright); border-bottom-color: var(--accent-bright); }
+
+  /* Main layout */
+  .container { max-width: 1400px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  section.panel { display: none; animation: fadeIn 0.2s ease; }
+  section.panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 0.6rem;
+    margin-bottom: 0.9rem; padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h2 { font-size: 1.35rem; font-weight: 800; }
+  h3 { font-size: 1.08rem; font-weight: 700; }
+  .badge {
+    display: inline-block; padding: 0.18rem 0.55rem; border-radius: 99px;
+    font-size: 0.76rem; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent-bright);
+    border: 1px solid rgba(239,68,68,0.35);
+  }
+  .badge-p { background: rgba(56,189,248,0.16); color: var(--p-color); border-color: rgba(56,189,248,0.4); }
+  .badge-s { background: rgba(251,113,133,0.16); color: var(--s-color); border-color: rgba(251,113,133,0.4); }
+  .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(34,197,94,0.4); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(245,158,11,0.4); }
+  .muted { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* Section 1: Flashcards */
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  .fc-wrap { perspective: 1000px; height: 225px; cursor: pointer; }
+  .fc-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
+    transform-style: preserve-3d;
+  }
+  .fc-wrap.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: var(--radius); padding: 1rem;
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .fc-front {
+    background: linear-gradient(155deg, var(--surface-2) 0%, var(--surface) 100%);
+    border-top: 4px solid var(--accent);
+  }
+  .fc-front .term { font-size: 1.18rem; font-weight: 800; text-align: center; margin: auto 0; }
+  .fc-back {
+    background: var(--surface-2);
+    border-top: 4px solid var(--ok);
+    transform: rotateY(180deg);
+    font-size: 0.87rem;
+    overflow-y: auto;
+  }
+  .fc-tip {
+    margin-top: 0.45rem; padding: 0.35rem 0.5rem; border-radius: 6px;
+    background: var(--accent-soft); font-size: 0.78rem;
+  }
+  .fc-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.76rem; color: var(--text-muted);
+  }
+  .fc-wrap.known .fc-front { border-top-color: var(--ok); }
+  .known-chk { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; font-weight: 700; color: var(--text); }
+
+  /* Misconceptions */
+  .myth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.9rem; }
+  .myth-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 4px solid var(--err); border-radius: 10px; padding: 0.9rem;
+  }
+  .myth-card.cleared { border-left-color: var(--ok); }
+  .myth-truth { margin-top: 0.65rem; padding: 0.65rem; border-radius: 8px; background: var(--ok-soft); display: none; font-size: 0.88rem; }
+  .myth-card.cleared .myth-truth { display: block; }
+
+  /* Section 2: Lab */
+  .subtabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+  .subtab { display: none; }
+  .subtab.active { display: block; }
+  .lab-grid { display: grid; grid-template-columns: minmax(340px, 1.35fr) minmax(290px, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 960px) { .lab-grid { grid-template-columns: 1fr; } }
+
+  .canvas-box {
+    position: relative; background: #07070b;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  canvas.sim-canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+  .freeze-banner {
+    position: absolute; inset: auto 12px 12px 12px;
+    background: rgba(15, 15, 20, 0.94); color: #fff;
+    border: 2px solid var(--warn); border-radius: 10px; padding: 0.85rem 1rem;
+    display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+  }
+  .freeze-banner.show { display: block; animation: fadeIn 0.2s; }
+
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+    padding: 0.7rem; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 10px; margin-top: 0.7rem;
+  }
+  .chk-group { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.85rem; align-items: center; }
+  .chk-group label { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+
+  .station-list { display: flex; flex-direction: column; gap: 0.55rem; }
+  .station-item {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 0.55rem 0.7rem; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .station-item.selected { border-color: var(--accent-bright); background: var(--accent-soft); }
+  .station-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem; }
+  canvas.seismo-mini { width: 100%; height: 42px; display: block; background: #090b10; border-radius: 5px; }
+
+  /* Section 3: Challenges */
+  .score-strip {
+    display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;
+    justify-content: space-between; padding: 0.75rem 1rem;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 1rem;
+  }
+  .score-pill { font-weight: 800; font-size: 0.95rem; }
+  .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; margin-top: 0.8rem; }
+  .choice-btn {
+    text-align: left; padding: 0.8rem 0.95rem; border-radius: 9px;
+    background: var(--surface-2); color: var(--text); border: 2px solid var(--border);
+    font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: all 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--accent-bright); background: var(--accent-soft); }
+  .choice-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+  .choice-btn.wrong { border-color: var(--err); background: var(--err-soft); }
+
+  .feedback-box {
+    margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 10px;
+    display: none; border-left: 5px solid;
+  }
+  .feedback-box.ok { display: block; background: var(--ok-soft); border-color: var(--ok); }
+  .feedback-box.err { display: block; background: var(--err-soft); border-color: var(--err); }
+
+  select.quiz-sel {
+    background: var(--surface-3); color: var(--text);
+    border: 2px solid var(--border); border-radius: 7px;
+    padding: 0.35rem 0.55rem; font-size: 0.9rem; font-weight: 600;
+    max-width: 100%;
+  }
+  select.quiz-sel.correct { border-color: var(--ok); background: var(--ok-soft); }
+  select.quiz-sel.wrong { border-color: var(--err); background: var(--err-soft); }
+
+  table.data-table { width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 0.9rem; }
+  table.data-table th, table.data-table td {
+    border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left;
+  }
+  table.data-table th { background: var(--surface-3); font-weight: 700; }
+
+  /* Section 4: Exam Questions */
+  .exam-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .exam-textarea {
+    width: 100%; min-height: 120px; padding: 0.8rem;
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    font-family: inherit; font-size: 0.95rem; resize: vertical;
+  }
+  .kw-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
+  .ms-box {
+    margin-top: 0.9rem; padding: 0.9rem; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .ms-point {
+    padding: 0.45rem 0.65rem; margin-bottom: 0.4rem;
+    background: var(--surface); border-left: 4px solid var(--ok);
+    border-radius: 6px; font-size: 0.9rem;
+  }
+  .svg-wrap {
+    background: #ffffff; color: #111; border-radius: 10px;
+    padding: 0.75rem; margin: 0.7rem 0; border: 1px solid var(--border);
+    text-align: center;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  /* Section 5: Worksheet Generator */
+  .ws-preview {
+    background: #ffffff; color: #111111;
+    border: 1px solid #bbb; border-radius: 10px;
+    padding: 1.6rem; max-height: 680px; overflow-y: auto;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .ws-preview h2, .ws-preview h3 { color: #111; }
+  .ws-preview table { width: 100%; border-collapse: collapse; margin: 0.6rem 0; }
+  .ws-preview th, .ws-preview td { border: 1px solid #333; padding: 0.45rem 0.6rem; color: #111; }
+  .ws-preview th { background: #eee; }
+  .ws-q { margin-bottom: 1.1rem; page-break-inside: avoid; break-inside: avoid; }
+  .ws-line { border-bottom: 1px dotted #555; height: 24px; margin: 4px 0; }
+
+  /* Section 6: Mastery Slip */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+  .stat-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-top: 4px solid var(--accent); border-radius: 10px; padding: 0.9rem; text-align: center;
+  }
+  .stat-num { font-size: 1.7rem; font-weight: 900; color: var(--accent-bright); }
+  .input-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem; }
+  .input-row input {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.5rem 0.75rem; font-size: 0.92rem; flex: 1; min-width: 180px;
+  }
+
+  /* Full-screen VFX Overlays */
+  #fx-canvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 9998;
+  }
+  #red-flash {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9997;
+    background: rgba(220, 38, 38, 0.48); opacity: 0; transition: opacity 0.12s;
+  }
+  #red-flash.active { opacity: 1; }
+
+  /* Shortcuts Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: none; place-items: center; z-index: 9999; padding: 1rem;
+  }
+  .modal-bg.open { display: grid; }
+  .modal-box {
+    background: var(--surface); border: 2px solid var(--accent);
+    border-radius: 12px; padding: 1.3rem; max-width: 440px; width: 100%;
+  }
+  kbd {
+    background: var(--surface-3); border: 1px solid var(--border);
+    border-radius: 5px; padding: 0.15rem 0.45rem; font-family: monospace; font-weight: 700;
+  }
+
+  /* Print Stage (PDF Export) */
+  #print-stage { display: none; }
+  @media print {
+    body > *:not(#print-stage) { display: none !important; }
+    #print-stage {
+      display: block !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      padding: 0;
+    }
+    #print-stage * { color: #000 !important; box-shadow: none !important; }
+    #print-stage table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+    #print-stage th, #print-stage td { border: 1px solid #000; padding: 5px 7px; }
+    #print-stage th { background: #ececec !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-stage .ws-q { break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px; }
+    #print-stage .ws-line { border-bottom: 1px dotted #444; height: 22px; margin: 4px 0; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+<div id="red-flash"></div>
+
+<!-- Top Navigation & Classroom Toolbar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="crest">SR</div>
+      <div>
+        <h1>St Romero's Seismic Waves Lab</h1>
+        <small>AQA GCSE Physics (8463) • Topic 4.6.1.5: Waves for Detection &amp; Exploration</small>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-dark" id="btn-tier" title="Switch Scaffolded vs Higher Tier">Tier: AQA Higher</button>
+      <button class="btn btn-dark" id="btn-presenter" title="Toggle Front-of-Class Projection Mode">Presenter Mode</button>
+      <button class="btn btn-dark" id="btn-theme" title="Switch Light / Dark Mode">Light Mode</button>
+      <button class="btn btn-dark" id="btn-mute" title="Mute / Unmute Sound (M)">Sound: ON</button>
+      <button class="btn btn-dark" id="btn-keys" title="Keyboard Shortcuts">?</button>
+    </div>
+  </div>
+  <div class="mastery-strip">
+    <div class="mastery-inner">
+      <strong>AQA Mastery:</strong>
+      <div class="progress-track"><div class="progress-fill" id="mastery-fill"></div></div>
+      <span id="mastery-pct">0%</span>
+    </div>
+  </div>
+</header>
+
+<!-- Main Tab Bar -->
+<nav class="tabs" role="tablist">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="sec-vocab">1. Key Words &amp; Myths</button>
+    <button class="tab-btn" data-tab="sec-lab">2. Seismic Waves Lab</button>
+    <button class="tab-btn" data-tab="sec-quiz">3. Predict, Apply &amp; Test</button>
+    <button class="tab-btn" data-tab="sec-exam">4. AQA Exam Questions</button>
+    <button class="tab-btn" data-tab="sec-ws">5. Worksheet Generator</button>
+    <button class="tab-btn" data-tab="sec-slip">6. My Progress Slip</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ================= SECTION 1: KEY WORDS & MISCONCEPTIONS ================= -->
+  <section id="sec-vocab" class="panel active">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>AQA Key Words &amp; Definitions</h2>
+          <p class="muted">Click any card to flip it and reveal the AQA definition &amp; exam tip. Tick "Known" as you master each term.</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="fc-shuffle">Shuffle Cards</button>
+          <button class="btn btn-sm" id="fc-flipall">Flip All</button>
+          <button class="btn btn-sm" id="fc-reset">Reset All</button>
+        </div>
+      </div>
+      <div class="flashcard-grid" id="flashcard-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>AQA Misconception Buster: Myth vs. Physics</h2>
+          <p class="muted">Errors flagged most often in AQA GCSE Physics Examiner Reports. Click each myth to bust it.</p>
+        </div>
+        <span class="badge" id="myth-count">0 / 4 Cleared</span>
+      </div>
+      <div class="myth-grid" id="myth-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: SEISMIC WAVES LAB ================= -->
+  <section id="sec-lab" class="panel">
+    <div class="subtabs">
+      <button class="btn btn-primary" data-sublab="lab-earth">A. Earth Cross-Section Simulator</button>
+      <button class="btn" data-sublab="lab-particle">B. Particle Motion (Longitudinal vs Transverse)</button>
+      <button class="btn" data-sublab="lab-tri">C. S–P Time Lag &amp; Triangulation</button>
+    </div>
+
+    <!-- Sub-Lab A: Earth Cross-Section -->
+    <div id="lab-earth" class="subtab active">
+      <div class="lab-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-head">
+            <div>
+              <h2>Earth Cross-Section Earthquake Simulator</h2>
+              <p class="muted">Click anywhere on the Earth's crust to trigger an earthquake, or use preset angles below.</p>
+            </div>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="setEpicentreAngle(-90)">0° Top</button>
+              <button class="btn btn-sm" onclick="setEpicentreAngle(-45)">45° NE</button>
+              <button class="btn btn-sm" onclick="setEpicentreAngle(0)">90° East</button>
+              <button class="btn btn-sm" onclick="setEpicentreAngle(135)">225° SW</button>
+            </div>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="earth-canvas" class="sim-canvas" width="660" height="620"></canvas>
+            <div id="freeze-banner" class="freeze-banner">
+              <strong style="color:var(--warn);font-size:1rem;">FREEZE &amp; PREDICT SPOTLIGHT</strong>
+              <p style="margin:0.35rem 0 0.65rem;font-size:0.92rem;">The leading P-wave and S-wave have just reached the <strong>mantle–liquid outer core boundary</strong>. Class prediction: <em>What happens next to the blue P-waves and the red S-waves?</em></p>
+              <button class="btn btn-warn btn-sm" id="btn-reveal-freeze">Reveal &amp; Resume Simulation</button>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <button class="btn btn-primary btn-sm" id="sim-play">Pause (Space)</button>
+            <button class="btn btn-sm" id="sim-replay">Replay (R)</button>
+            <button class="btn btn-warn btn-sm" id="sim-freeze">Freeze &amp; Predict: OFF (F)</button>
+            <label style="font-size:0.84rem;display:inline-flex;align-items:center;gap:0.35rem;">
+              Speed: <input type="range" id="sim-speed" min="0.25" max="2" step="0.25" value="1" style="width:90px;">
+              <span id="sim-speed-val">1.0x</span>
+            </label>
+          </div>
+          <div class="controls-bar" style="margin-top:0.5rem;">
+            <div class="chk-group">
+              <label><input type="checkbox" id="chk-p" checked> <span style="color:var(--p-color);font-weight:700;">P-Waves (Fast, Solid &amp; Liquid)</span></label>
+              <label><input type="checkbox" id="chk-s" checked> <span style="color:var(--s-color);font-weight:700;">S-Waves (Slower, Solid Only)</span></label>
+              <label><input type="checkbox" id="chk-rays" checked> Ray Paths</label>
+              <label><input type="checkbox" id="chk-shadow" checked> Shadow Zones</label>
+              <label><input type="checkbox" id="chk-labels" checked> Layer Labels</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Seismometer Panel -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-head">
+            <div>
+              <h3>Live Seismometer Network</h3>
+              <p class="muted" style="font-size:0.82rem;">Click any station to inspect its angular distance &amp; wave detection.</p>
+            </div>
+            <span class="badge" id="sim-clock">t = 0.0 min</span>
+          </div>
+          <div class="station-list" id="station-list"></div>
+          <div id="station-insight" style="margin-top:0.85rem;padding:0.75rem;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:0.86rem;">
+            <strong>Physics Insight:</strong> Stations up to 105° detect both P-waves (first) and S-waves (second). Between 105° and 142°, sharp inward refraction at the liquid outer core creates the <strong>P-wave shadow zone</strong>. Beyond 105°, no S-waves arrive anywhere — proving the outer core is <strong>liquid</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Lab B: Particle Motion -->
+    <div id="lab-particle" class="subtab">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Micro-Scale Particle Motion Simulator</h2>
+            <p class="muted">Compare how particles oscillate in longitudinal P-waves vs transverse S-waves inside solids and liquids.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="pm-solid">Medium: SOLID (Mantle)</button>
+            <button class="btn btn-sm" id="pm-liquid">Medium: LIQUID (Outer Core)</button>
+            <button class="btn btn-sm" id="pm-toggle">Pause</button>
+          </div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="particle-canvas" class="sim-canvas" width="1100" height="420"></canvas>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.8rem;margin-top:0.9rem;">
+          <div style="padding:0.8rem;background:var(--surface-2);border-radius:9px;border-left:4px solid var(--p-color);">
+            <strong style="color:var(--p-color);">P-Wave (Longitudinal)</strong>
+            <p style="font-size:0.88rem;margin-top:0.25rem;">Particles oscillate <strong>parallel</strong> to the direction of energy transfer, forming moving <strong>compressions</strong> and <strong>rarefactions</strong>. Because both solids and liquids resist compression, P-waves travel through both.</p>
+          </div>
+          <div style="padding:0.8rem;background:var(--surface-2);border-radius:9px;border-left:4px solid var(--s-color);">
+            <strong style="color:var(--s-color);">S-Wave (Transverse)</strong>
+            <p style="font-size:0.88rem;margin-top:0.25rem;">Particles oscillate <strong>perpendicular</strong> (at 90°) to energy transfer. This requires rigid shear forces between neighbouring particles. Liquids cannot support shear stress, so S-waves <strong>cannot travel through liquids</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Lab C: S-P Lag & Triangulation -->
+    <div id="lab-tri" class="subtab">
+      <div class="lab-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-head">
+            <div>
+              <h3>S–P Arrival Time Lag Explorer</h3>
+              <p class="muted" style="font-size:0.84rem;">Using AQA equation <strong>s = v × t</strong> (v<sub>P</sub> = 8.0 km/s, v<sub>S</sub> = 4.5 km/s)</p>
+            </div>
+          </div>
+          <label style="font-weight:700;display:block;margin-bottom:0.4rem;">
+            Distance from Epicentre: <span id="lag-dist-val" style="color:var(--accent-bright);">900 km</span>
+          </label>
+          <input type="range" id="lag-dist" min="180" max="2400" step="60" value="900" style="width:100%;margin-bottom:0.75rem;">
+          <div class="canvas-box">
+            <canvas id="lag-canvas" width="560" height="190" style="width:100%;display:block;"></canvas>
+          </div>
+          <div id="lag-math" style="margin-top:0.8rem;padding:0.8rem;background:var(--surface-2);border-radius:8px;font-size:0.88rem;"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-head">
+            <div>
+              <h3>3-Station Triangulation Challenge</h3>
+              <p class="muted" style="font-size:0.84rem;">Adjust the 3 distance circles to pinpoint the hidden earthquake epicentre!</p>
+            </div>
+            <button class="btn btn-sm btn-primary" id="tri-new">New Random Quake</button>
+          </div>
+          <div class="canvas-box">
+            <canvas id="tri-canvas" width="540" height="330" style="width:100%;display:block;"></canvas>
+          </div>
+          <div style="margin-top:0.75rem;display:grid;gap:0.45rem;font-size:0.86rem;" id="tri-controls"></div>
+          <div id="tri-status" class="feedback-box" style="margin-top:0.65rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: PREDICT, APPLY & TEST ================= -->
+  <section id="sec-quiz" class="panel">
+    <div class="score-strip">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" data-qmode="predict">1. Predict the Outcome (6)</button>
+        <button class="btn btn-sm" data-qmode="dropdown">2. Property Match &amp; Cloze (Randomised)</button>
+        <button class="btn btn-sm" data-qmode="apply">3. Applied Contexts &amp; AO3 (10)</button>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+        <span class="score-pill">Score: <span id="q-score" style="color:var(--ok);">0</span></span>
+        <span class="score-pill">Streak: <span id="q-streak" style="color:var(--warn);">0</span></span>
+        <span class="score-pill">Accuracy: <span id="q-acc">0%</span></span>
+      </div>
+    </div>
+
+    <!-- Mode 1: Predict the Outcome -->
+    <div id="qmode-predict" class="card">
+      <div class="card-head">
+        <div>
+          <h3 id="pred-title">Scenario 1 of 6</h3>
+          <span class="badge" id="pred-tag">Earth Detector Prediction</span>
+        </div>
+        <div style="display:flex;gap:0.4rem;">
+          <button class="btn btn-sm" id="pred-prev">Previous</button>
+          <button class="btn btn-primary btn-sm" id="pred-next">Next Scenario</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="canvas-box" style="text-align:center;">
+          <canvas id="pred-canvas" width="440" height="400" style="width:100%;max-width:440px;margin:0 auto;display:block;"></canvas>
+        </div>
+        <div>
+          <p id="pred-question" style="font-size:1.05rem;font-weight:700;"></p>
+          <p id="pred-hint" class="muted" style="margin-top:0.35rem;font-size:0.86rem;"></p>
+          <div class="choice-grid" id="pred-choices" style="grid-template-columns:1fr;"></div>
+          <div id="pred-feedback" class="feedback-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 2: Randomised Drop-Down Matrix & Cloze -->
+    <div id="qmode-dropdown" class="card" style="display:none;">
+      <div class="card-head">
+        <div>
+          <h3>Wave Property Match &amp; AQA Core Evidence Cloze</h3>
+          <p class="muted">Every drop-down list is dynamically shuffled on load and reset so answers are never in a fixed position.</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="dd-check">Check All Answers</button>
+          <button class="btn btn-sm" id="dd-reshuffle">Reset &amp; Reshuffle Options</button>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:0.4rem;">Part A: Compare P-Waves and S-Waves</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="dd-matrix"></table>
+      </div>
+
+      <h3 style="margin:1.1rem 0 0.4rem;">Part B: Evidence for Earth's Internal Structure (AQA Cloze)</h3>
+      <div id="dd-cloze" style="background:var(--surface-2);padding:1rem;border-radius:10px;line-height:2.15;font-size:0.96rem;"></div>
+      <div id="dd-feedback" class="feedback-box"></div>
+    </div>
+
+    <!-- Mode 3: Applied Contexts & Exoplanets -->
+    <div id="qmode-apply" class="card" style="display:none;">
+      <div class="card-head">
+        <div>
+          <h3 id="app-title">Challenge 1 of 10</h3>
+          <span class="badge" id="app-tag">AQA AO2 / AO3</span>
+        </div>
+        <div style="display:flex;gap:0.4rem;">
+          <button class="btn btn-sm" id="app-prev">Previous</button>
+          <button class="btn btn-primary btn-sm" id="app-next">Next Challenge</button>
+        </div>
+      </div>
+      <div id="app-visual"></div>
+      <p id="app-question" style="font-size:1.05rem;font-weight:700;margin-top:0.5rem;"></p>
+      <p id="app-hint" class="muted" style="margin-top:0.3rem;font-size:0.86rem;"></p>
+      <div class="choice-grid" id="app-choices"></div>
+      <div id="app-feedback" class="feedback-box"></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: AQA EXAM-STYLE QUESTIONS ================= -->
+  <section id="sec-exam" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>AQA GCSE Physics (8463) Exam-Style Questions</h2>
+          <p class="muted">Official AQA command words, key-term self-checker, and step-by-step classroom mark scheme reveal.</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;align-items:center;">
+          <button class="btn btn-sm" id="exam-mode-btn">Mode: Student Independent</button>
+        </div>
+      </div>
+      <div class="exam-nav" id="exam-nav"></div>
+      <div id="exam-container"></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: WORKSHEET & MARK SCHEME GENERATOR ================= -->
+  <section id="sec-ws" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Dynamic Student Worksheet &amp; Mark Scheme Generator</h2>
+          <p class="muted">Generate unlimited randomised versions with matching mark schemes, ready for Word (.doc) or ink-friendly PDF.</p>
+        </div>
+        <button class="btn btn-primary" id="ws-refresh">Refresh Qs / Generate New Questions</button>
+      </div>
+
+      <div class="controls-bar" style="margin-top:0;margin-bottom:0.8rem;">
+        <label style="font-weight:700;font-size:0.86rem;">Difficulty:
+          <select id="ws-diff" class="quiz-sel" style="margin-left:0.35rem;">
+            <option value="mixed">Mixed (Standard GCSE)</option>
+            <option value="scaffolded">Scaffolded Support</option>
+            <option value="higher">AQA Higher Stretch</option>
+          </select>
+        </label>
+        <div class="chk-group" style="margin-left:0.5rem;">
+          <label><input type="checkbox" class="ws-sec" value="defs" checked> Definitions</label>
+          <label><input type="checkbox" class="ws-sec" value="table" checked> P vs S Table</label>
+          <label><input type="checkbox" class="ws-sec" value="diagram" checked> Earth Diagram</label>
+          <label><input type="checkbox" class="ws-sec" value="calc" checked> Seismogram &amp; Calc</label>
+          <label><input type="checkbox" class="ws-sec" value="cloze" checked> Cloze &amp; Exoplanet</label>
+          <label><input type="checkbox" class="ws-sec" value="sixmark" checked> 6-Mark Extended</label>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+        <div style="display:flex;gap:0.4rem;">
+          <button class="btn btn-primary btn-sm" id="ws-view-sheet">Preview: Student Worksheet</button>
+          <button class="btn btn-sm" id="ws-view-ms">Preview: Mark Scheme</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <button class="btn btn-sm" id="exp-ws-doc">Worksheet → Word (.doc)</button>
+          <button class="btn btn-primary btn-sm" id="exp-ws-pdf">Worksheet → Print / PDF</button>
+          <button class="btn btn-sm" id="exp-ms-doc">Mark Scheme → Word (.doc)</button>
+          <button class="btn btn-ok btn-sm" id="exp-ms-pdf">Mark Scheme → Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="ws-preview" id="ws-preview"></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6: MASTERY SUMMARY & COMPLETION SLIP ================= -->
+  <section id="sec-slip" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Student Mastery Summary &amp; Completion Slip</h2>
+          <p class="muted">Enter your details below and print/save an ink-friendly PDF progress certificate for homework or cover lessons.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-print-slip">Print / Save Completion Slip (PDF)</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="stu-name" placeholder="Student Full Name">
+        <input type="text" id="stu-class" placeholder="Class / Teaching Group (e.g. 11Sc1)">
+        <input type="date" id="stu-date">
+      </div>
+
+      <div class="stat-grid" id="slip-stats"></div>
+      <div id="slip-verdict" style="padding:1rem;background:var(--surface-2);border-radius:10px;border-left:5px solid var(--accent);"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Printable Stage -->
+<div id="print-stage"></div>
+
+<!-- Keyboard Shortcuts Modal -->
+<div class="modal-bg" id="keys-modal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+      <h3>Classroom Keyboard Shortcuts</h3>
+      <button class="btn btn-sm" id="close-keys">Close</button>
+    </div>
+    <ul style="list-style:none;display:grid;gap:0.55rem;font-size:0.92rem;">
+      <li><kbd>Space</kbd> — Play / Pause Earth earthquake simulation</li>
+      <li><kbd>F</kbd> — Toggle <strong>Freeze &amp; Predict</strong> spotlight at outer core</li>
+      <li><kbd>R</kbd> — Replay current earthquake</li>
+      <li><kbd>M</kbd> — Mute / Unmute sound effects</li>
+      <li><kbd>Esc</kbd> — Close pop-ups</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   ST ROMERO'S SEISMIC WAVES LAB — COMPLETE STANDALONE ENGINE
+   AQA GCSE Physics (8463) Topic 4.6.1.5
+============================================================================ */
+
+// ---------- 1. GLOBAL STATE & UTILITIES ----------
+const STATE = {
+  theme: 'dark',
+  tier: 'higher',
+  presenter: false,
+  muted: false,
+  knownCards: new Set(),
+  clearedMyths: new Set(),
+  labExplored: new Set(),
+  quizCorrect: 0,
+  quizAttempts: 0,
+  quizStreak: 0,
+  bestStreak: 0,
+  answeredPredict: {},
+  answeredApply: {},
+  ddScore: 0,
+  examSelfMarks: {},
+  examAttempted: new Set(),
+  examTeacherMode: false
+};
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// ---------- 2. WEB AUDIO API SYNTHESIS & VFX ----------
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSuccessSound() {
+  if (STATE.muted) return;
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.32);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.08);
+      osc.stop(now + idx * 0.08 + 0.35);
+    });
+  } catch(e) {}
+}
+
+function playAlarmSound() {
+  if (STATE.muted) return;
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    [0, 0.2].forEach(offset => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now + offset);
+      osc.frequency.linearRampToValueAtTime(165, now + offset + 0.16);
+      gain.gain.setValueAtTime(0.14, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.19);
+    });
+  } catch(e) {}
+}
+
+// Full-screen Fireworks Canvas
+const fxCanvas = document.getElementById('fx-canvas');
+const fxCtx = fxCanvas.getContext('2d');
+let fxParticles = [];
+let fxRunning = false;
+
+function resizeFx() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fxCanvas.width = window.innerWidth * dpr;
+  fxCanvas.height = window.innerHeight * dpr;
+  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeFx);
+resizeFx();
+
+function launchFireworks() {
+  const colors = ['#ef4444', '#f59e0b', '#22c55e', '#38bdf8', '#facc15', '#ffffff'];
+  for (let b = 0; b < 4; b++) {
+    const cx = window.innerWidth * (0.2 + Math.random() * 0.6);
+    const cy = window.innerHeight * (0.2 + Math.random() * 0.45);
+    for (let i = 0; i < 34; i++) {
+      const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.25;
+      const spd = 2.5 + Math.random() * 5.8;
+      fxParticles.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.2,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.014,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 2.5 + Math.random() * 3
+      });
+    }
+  }
+  if (!fxRunning) {
+    fxRunning = true;
+    requestAnimationFrame(stepFireworks);
+  }
+}
+
+function stepFireworks() {
+  fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  fxParticles = fxParticles.filter(p => p.life > 0);
+  fxParticles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.11; p.life -= p.decay;
+    fxCtx.globalAlpha = Math.max(0, p.life);
+    fxCtx.fillStyle = p.color;
+    fxCtx.beginPath();
+    fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    fxCtx.fill();
+  });
+  fxCtx.globalAlpha = 1;
+  if (fxParticles.length > 0) requestAnimationFrame(stepFireworks);
+  else fxRunning = false;
+}
+
+function triggerRedFlash() {
+  const el = document.getElementById('red-flash');
+  el.classList.add('active');
+  setTimeout(() => el.classList.remove('active'), 360);
+}
+
+function celebrateCorrect() {
+  playSuccessSound();
+  launchFireworks();
+}
+
+function alertIncorrect() {
+  playAlarmSound();
+  triggerRedFlash();
+}
+
+// ---------- 3. TOOLBAR & NAVIGATION ----------
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'sec-slip') renderMasterySlip();
+    if (btn.dataset.tab === 'sec-lab') { resizeEarthCanvas(); drawParticleFrame(); drawLagCanvas(); drawTriCanvas(); }
+  });
+});
+
+document.getElementById('btn-theme').addEventListener('click', function() {
+  STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', STATE.theme);
+  this.textContent = STATE.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+});
+
+document.getElementById('btn-presenter').addEventListener('click', function() {
+  STATE.presenter = !STATE.presenter;
+  document.body.classList.toggle('presenter', STATE.presenter);
+  this.classList.toggle('active', STATE.presenter);
+  this.textContent = STATE.presenter ? 'Presenter: ON' : 'Presenter Mode';
+});
+
+document.getElementById('btn-mute').addEventListener('click', toggleMute);
+function toggleMute() {
+  STATE.muted = !STATE.muted;
+  const btn = document.getElementById('btn-mute');
+  btn.textContent = STATE.muted ? 'Sound: MUTED' : 'Sound: ON';
+  btn.classList.toggle('active', STATE.muted);
+}
+
+document.getElementById('btn-tier').addEventListener('click', function() {
+  STATE.tier = STATE.tier === 'higher' ? 'scaffolded' : 'higher';
+  document.documentElement.setAttribute('data-tier', STATE.tier);
+  this.textContent = STATE.tier === 'higher' ? 'Tier: AQA Higher' : 'Tier: Scaffolded';
+  this.classList.toggle('active', STATE.tier === 'scaffolded');
+  document.getElementById('chk-labels').checked = (STATE.tier === 'scaffolded');
+  renderPredictQuestion();
+  renderApplyQuestion();
+  renderExamQuestion();
+});
+
+document.getElementById('btn-keys').addEventListener('click', () => document.getElementById('keys-modal').classList.add('open'));
+document.getElementById('close-keys').addEventListener('click', () => document.getElementById('keys-modal').classList.remove('open'));
+
+window.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'Escape') document.getElementById('keys-modal').classList.remove('open');
+  if (e.key.toLowerCase() === 'm') toggleMute();
+  if (document.getElementById('sec-lab').classList.contains('active')) {
+    if (e.code === 'Space') { e.preventDefault(); toggleEarthPlay(); }
+    if (e.key.toLowerCase() === 'r') replayQuake();
+    if (e.key.toLowerCase() === 'f') toggleFreezeMode();
+  }
+});
+
+// ---------- 4. SECTION 1: FLASHCARDS & MISCONCEPTIONS ----------
+const FLASHCARDS = [
+  { id:'sw', term:'Seismic Wave', def:'Waves of energy produced by earthquakes that travel through the Earth’s interior and along its surface.', tip:'AQA 4.6.1.5: Seismic waves let scientists investigate parts of Earth that cannot be observed directly.' },
+  { id:'pw', term:'P-Wave (Primary Wave)', def:'Longitudinal seismic waves that travel fastest and can pass through BOTH solids and liquids (at different speeds).', tip:'P = Primary (arrives first) and Push-Pull (longitudinal).' },
+  { id:'swave', term:'S-Wave (Secondary Wave)', def:'Transverse seismic waves that travel slower than P-waves and can ONLY travel through solids — never liquids.', tip:'S = Secondary (arrives second), Side-to-side (transverse), Solid only.' },
+  { id:'long', term:'Longitudinal Wave', def:'A wave in which the oscillations of particles are parallel to the direction of energy transfer, forming compressions and rarefactions.', tip:'Always use the exact phrase "oscillations parallel to direction of energy transfer".' },
+  { id:'trans', term:'Transverse Wave', def:'A wave in which the oscillations of particles are perpendicular (at 90°) to the direction of energy transfer.', tip:'S-waves and all electromagnetic waves are transverse.' },
+  { id:'refr', term:'Refraction', def:'The change in direction of a wave when its speed changes as it passes into a medium of different density.', tip:'Gradual density increase in the mantle causes curved paths; abrupt change at the core causes a sharp bend.' },
+  { id:'epi', term:'Epicentre', def:'The point on the Earth’s surface directly above the underground focus where an earthquake starts.', tip:'Detected first by the nearest seismometer station.' },
+  { id:'foc', term:'Focus (Hypocentre)', def:'The exact underground point inside the Earth’s crust where rock fractures and seismic waves originate.', tip:'Don’t confuse focus (underground) with epicentre (on the surface).' },
+  { id:'crust', term:'Crust', def:'The thin, rigid, solid rocky outer layer of the Earth where earthquakes occur and seismometers sit.', tip:'Only ~5–70 km thick compared to Earth’s 6,371 km radius.' },
+  { id:'mantle', term:'Mantle (Solid)', def:'The thick layer of solid rock beneath the crust whose density increases with depth.', tip:'EXAM ALERT: The mantle is SOLID (proven because S-waves pass through it).' },
+  { id:'oc', term:'Liquid Outer Core', def:'Molten iron–nickel layer surrounding the inner core. Blocks S-waves completely and strongly refracts P-waves.', tip:'Evidence: S-wave shadow zone beyond 105° proves a liquid layer.' },
+  { id:'ic', term:'Solid Inner Core', def:'Dense solid iron–nickel sphere at the very centre of Earth.', tip:'Evidence: Weak P-waves refracted/speeding up across the centre reach the shadow zone.' },
+  { id:'psz', term:'P-Wave Shadow Zone', def:'Region between ~105° and ~142° from the epicentre where almost no direct P-waves are detected.', tip:'Caused by abrupt refraction of P-waves when they slow down entering the liquid outer core.' },
+  { id:'ssz', term:'S-Wave Shadow Zone', def:'Wide region beyond ~105° from the epicentre where NO S-waves are detected at all.', tip:'Its angular width lets scientists calculate the size/radius of the liquid outer core.' },
+  { id:'smeter', term:'Seismometer', def:'An instrument placed on the Earth’s surface that detects ground vibrations caused by seismic waves.', tip:'Seismometer = the detector instrument.' },
+  { id:'sgram', term:'Seismogram', def:'The recorded graph/trace produced by a seismometer showing wave amplitude against arrival time.', tip:'A larger time gap between P- and S-wave arrivals means a greater distance from the epicentre.' }
+];
+
+let cardOrder = FLASHCARDS.slice();
+
+function renderFlashcards() {
+  const grid = document.getElementById('flashcard-grid');
+  grid.innerHTML = cardOrder.map(c => {
+    const known = STATE.knownCards.has(c.id);
+    return `
+      <div class="fc-wrap ${known ? 'known' : ''}" data-id="${c.id}">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-foot"><span>AQA Key Term</span><span>Click to flip</span></div>
+            <div class="term">${c.term}</div>
+            <div class="fc-foot">
+              <label class="known-chk" onclick="event.stopPropagation()">
+                <input type="checkbox" ${known ? 'checked' : ''} onchange="toggleKnown('${c.id}', this.checked)"> Known
+              </label>
+              <span>${known ? 'Mastered' : 'Revise'}</span>
+            </div>
+          </div>
+          <div class="fc-face fc-back">
+            <div>
+              <strong>${c.term}</strong>
+              <p style="margin-top:0.35rem;">${c.def}</p>
+              <div class="fc-tip"><strong>AQA Exam Tip:</strong> ${c.tip}</div>
+            </div>
+            <div class="fc-foot" style="margin-top:0.4rem;">
+              <label class="known-chk" onclick="event.stopPropagation()">
+                <input type="checkbox" ${known ? 'checked' : ''} onchange="toggleKnown('${c.id}', this.checked)"> Mark Known
+              </label>
+              <span>Click to flip back</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.fc-wrap').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('flipped'));
+  });
+}
+
+window.toggleKnown = function(id, checked) {
+  if (checked) STATE.knownCards.add(id); else STATE.knownCards.delete(id);
+  const el = document.querySelector(`.fc-wrap[data-id="${id}"]`);
+  if (el) el.classList.toggle('known', checked);
+  updateMastery();
+};
+
+document.getElementById('fc-shuffle').addEventListener('click', () => { cardOrder = shuffleArray(cardOrder); renderFlashcards(); });
+document.getElementById('fc-flipall').addEventListener('click', () => {
+  const cards = document.querySelectorAll('.fc-wrap');
+  const anyUnflipped = Array.from(cards).some(c => !c.classList.contains('flipped'));
+  cards.forEach(c => c.classList.toggle('flipped', anyUnflipped));
+});
+document.getElementById('fc-reset').addEventListener('click', () => {
+  cardOrder = FLASHCARDS.slice();
+  document.querySelectorAll('.fc-wrap').forEach(c => c.classList.remove('flipped'));
+  renderFlashcards();
+});
+
+const MYTHS = [
+  { id:'m1', myth:'"The Earth’s mantle is made of liquid magma."', truth:'FALSE — The mantle is <strong>solid rock</strong> (it flows very slowly over millions of years). We know it is solid because transverse <strong>S-waves travel through the mantle</strong>, and S-waves cannot pass through liquids.' },
+  { id:'m2', myth:'"S-waves refract around the outer core or bounce through it."', truth:'FALSE — S-waves are <strong>transverse waves that cannot travel through liquids at all</strong>. When they hit the liquid outer core boundary, they stop completely, creating the S-wave shadow zone beyond 105°.' },
+  { id:'m3', myth:'"Seismic waves travel in perfectly straight lines through the mantle."', truth:'FALSE — Density increases gradually with depth in the mantle, increasing wave speed. This causes continuous <strong>refraction</strong>, bending both P-wave and S-wave paths into smooth curves.' },
+  { id:'m4', myth:'"The entire core of the Earth is liquid."', truth:'FALSE — Only the <strong>outer core is liquid</strong>. Faint P-waves refracted and arriving slightly earlier across the very centre prove there is a dense <strong>solid inner core</strong>.' }
+];
+
+function renderMyths() {
+  const grid = document.getElementById('myth-grid');
+  grid.innerHTML = MYTHS.map(m => {
+    const cleared = STATE.clearedMyths.has(m.id);
+    return `
+      <div class="myth-card ${cleared ? 'cleared' : ''}" id="myth-${m.id}">
+        <div style="display:flex;justify-content:space-between;gap:0.5rem;align-items:start;">
+          <strong style="color:var(--err);">MYTH: ${m.myth}</strong>
+          <button class="btn btn-sm ${cleared ? 'btn-ok' : 'btn-primary'}" onclick="bustMyth('${m.id}')">${cleared ? 'Cleared' : 'Bust Myth'}</button>
+        </div>
+        <div class="myth-truth">${m.truth}</div>
+      </div>`;
+  }).join('');
+  document.getElementById('myth-count').textContent = `${STATE.clearedMyths.size} / ${MYTHS.length} Cleared`;
+}
+
+window.bustMyth = function(id) {
+  STATE.clearedMyths.add(id);
+  playSuccessSound();
+  renderMyths();
+  updateMastery();
+};
+
+// ---------- 5. SECTION 2A: EARTH CROSS-SECTION RAY-TRACED SIMULATOR ----------
+document.querySelectorAll('[data-sublab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-sublab]').forEach(b => b.classList.remove('btn-primary'));
+    document.querySelectorAll('.subtab').forEach(s => s.classList.remove('active'));
+    btn.classList.add('btn-primary');
+    document.getElementById(btn.dataset.sublab).classList.add('active');
+    STATE.labExplored.add(btn.dataset.sublab);
+    updateMastery();
+    if (btn.dataset.sublab === 'lab-earth') resizeEarthCanvas();
+    if (btn.dataset.sublab === 'lab-particle') drawParticleFrame();
+    if (btn.dataset.sublab === 'lab-tri') { drawLagCanvas(); drawTriCanvas(); }
+  });
+});
+
+const R_IC = 0.192;
+const R_OC = 0.546;
+
+function velP(r) {
+  if (r > R_OC) {
+    const u = Math.max(0, (r - R_OC) / (1 - R_OC));
+    return 13.6 - 2.95 * u;
+  } else if (r > R_IC) {
+    const u = Math.max(0, (r - R_IC) / (R_OC - R_IC));
+    return 10.35 - 2.25 * u;
+  }
+  return 11.2;
+}
+function velS(r) {
+  if (r > R_OC) {
+    const u = Math.max(0, (r - R_OC) / (1 - R_OC));
+    return 7.25 - 1.57 * u;
+  }
+  return 0;
+}
+
+function traceSeismicRay(takeoffDeg, wave) {
+  const a = takeoffDeg * Math.PI / 180;
+  let x = 0, y = 0.996;
+  let dx = Math.sin(a), dy = -Math.cos(a);
+  const pts = [{x, y, t: 0}];
+  let t = 0;
+  const dt = 0.003;
+  const vFn = wave === 'P' ? velP : velS;
+  let hitCore = false;
+
+  for (let step = 0; step < 3800; step++) {
+    const r = Math.hypot(x, y);
+    if (r >= 1.0 && step > 5) {
+      pts.push({x: x / r, y: y / r, t});
+      break;
+    }
+    const v = vFn(r);
+    if (v <= 0) break;
+    const spd = v / 10.0;
+    const nx = x + dx * spd * dt;
+    const ny = y + dy * spd * dt;
+    const nr = Math.hypot(nx, ny);
+
+    const ocIn = (r > R_OC && nr <= R_OC);
+    const ocOut = (r <= R_OC && nr > R_OC);
+    const icIn = (r > R_IC && nr <= R_IC);
+    const icOut = (r <= R_IC && nr > R_IC);
+
+    if (ocIn && wave === 'S') {
+      const frac = (r - R_OC) / Math.max(1e-9, r - nr);
+      pts.push({x: x + (nx - x) * frac, y: y + (ny - y) * frac, t: t + dt * frac});
+      hitCore = true;
+      break;
+    }
+
+    if (ocIn || ocOut || icIn || icOut) {
+      const rb = (ocIn || ocOut) ? R_OC : R_IC;
+      const ux = x / r, uy = y / r;
+      let nxB, nyB, v1, v2;
+      if (ocIn || icIn) {
+        nxB = -ux; nyB = -uy; v1 = velP(rb + 1e-4); v2 = velP(rb - 1e-4);
+      } else {
+        nxB = ux; nyB = uy; v1 = velP(rb - 1e-4); v2 = velP(rb + 1e-4);
+      }
+      const cos1 = dx * nxB + dy * nyB;
+      let tx = dx - cos1 * nxB, ty = dy - cos1 * nyB;
+      const sin1 = Math.hypot(tx, ty);
+      const sin2 = sin1 * (v2 / v1);
+      if (sin2 >= 0.999) {
+        dx -= 2 * cos1 * nxB; dy -= 2 * cos1 * nyB;
+      } else {
+        const cos2 = Math.sqrt(Math.max(0, 1 - sin2 * sin2));
+        if (sin1 > 1e-9) { tx /= sin1; ty /= sin1; }
+        dx = tx * sin2 + nxB * cos2;
+        dy = ty * sin2 + nyB * cos2;
+        const dl = Math.hypot(dx, dy); dx /= dl; dy /= dl;
+      }
+      x = nx; y = ny; t += dt;
+      if (step % 5 === 0) pts.push({x, y, t});
+      continue;
+    }
+
+    const eps = 1e-4;
+    if ((r > R_OC + eps && r < 1 - eps) || (r > R_IC + eps && r < R_OC - eps)) {
+      const dvdr = (vFn(r + eps) - vFn(r - eps)) / (2 * eps);
+      const gvx = dvdr * (x / r), gvy = dvdr * (y / r);
+      const dot = gvx * dx + gvy * dy;
+      const ds = spd * dt;
+      dx -= (gvx - dot * dx) / v * ds;
+      dy -= (gvy - dot * dy) / v * ds;
+      const dl = Math.hypot(dx, dy); dx /= dl; dy /= dl;
+    }
+    x = nx; y = ny; t += dt;
+    if (step % 7 === 0) pts.push({x, y, t});
+  }
+  return { pts, hitCore, maxT: pts[pts.length - 1].t };
+}
+
+// Precompute realistic P & S ray bundles symmetrically (both left and right)
+const P_ANGLES = [0.6, 5, 10, 15, 20, 24, 26.5, 31, 38, 47, 57, 68];
+const S_ANGLES = [4, 12, 20, 26.5, 31, 38, 47, 57, 68];
+const P_RAYS = [];
+const S_RAYS = [];
+
+P_ANGLES.forEach(a => {
+  const right = traceSeismicRay(a, 'P');
+  P_RAYS.push(right);
+  P_RAYS.push({ pts: right.pts.map(p => ({x: -p.x, y: p.y, t: p.t})), hitCore: right.hitCore, maxT: right.maxT });
+});
+S_ANGLES.forEach(a => {
+  const right = traceSeismicRay(a, 'S');
+  S_RAYS.push(right);
+  S_RAYS.push({ pts: right.pts.map(p => ({x: -p.x, y: p.y, t: p.t})), hitCore: right.hitCore, maxT: right.maxT });
+});
+
+// Earth simulation state
+const earthCanvas = document.getElementById('earth-canvas');
+const earthCtx = earthCanvas.getContext('2d');
+let epicentreRad = -Math.PI / 2; // Top of Earth
+let simTime = 0;
+let simPlaying = true;
+let simSpeed = 1.0;
+let freezeMode = false;
+let freezeTriggered = false;
+const FREEZE_T = 0.42; // Leading P-wave reaches mantle-outer core boundary
+const SIM_MAX_T = 2.65;
+
+const STATIONS = [
+  { id:'S1', name:'Station A (28° — Near)', deg: 28, pArr: 0.43, sArr: 0.80, note:'Both P-waves and S-waves travel through the solid mantle. Short S–P lag because station is close.' },
+  { id:'S2', name:'Station B (75° — Mid-Mantle)', deg: 75, pArr: 1.04, sArr: 1.94, note:'Both waves arrive through the solid mantle, but the S–P time gap is much wider because P-waves outrun S-waves over distance.' },
+  { id:'S3', name:'Station C (122° — Shadow Zone)', deg: 122, pArr: null, sArr: null, note:'NO direct P-waves or S-waves detected! S-waves are blocked by the liquid outer core, and P-waves are sharply refracted inward past 142°.' },
+  { id:'S4', name:'Station D (155° — Core-Refracted)', deg: 155, pArr: 1.83, sArr: null, note:'ONLY P-waves arrive (after refracting through the liquid outer core). Complete absence of S-waves proves the outer core is liquid.' },
+  { id:'S5', name:'Station E (180° — Opposite Side)', deg: 180, pArr: 1.86, sArr: null, note:'P-waves travel straight through mantle, liquid outer core, and solid inner core! Zero S-waves detected.' }
+];
+let selectedStation = 0;
+
+function initStationList() {
+  const list = document.getElementById('station-list');
+  list.innerHTML = STATIONS.map((st, idx) => `
+    <div class="station-item ${idx === selectedStation ? 'selected' : ''}" onclick="selectStation(${idx})">
+      <div class="station-head">
+        <span>${st.name}</span>
+        <span id="st-status-${idx}" class="muted">Waiting...</span>
+      </div>
+      <canvas id="seismo-${idx}" class="seismo-mini" width="320" height="44"></canvas>
+    </div>
+  `).join('');
+}
+window.selectStation = function(idx) {
+  selectedStation = idx;
+  document.querySelectorAll('.station-item').forEach((el, i) => el.classList.toggle('selected', i === idx));
+  document.getElementById('station-insight').innerHTML = `<strong>${STATIONS[idx].name}:</strong> ${STATIONS[idx].note}`;
+};
+
+window.setEpicentreAngle = function(degFromEast) {
+  epicentreRad = degFromEast * Math.PI / 180;
+  replayQuake();
+};
+
+function replayQuake() {
+  simTime = 0;
+  freezeTriggered = false;
+  simPlaying = true;
+  document.getElementById('freeze-banner').classList.remove('show');
+  document.getElementById('sim-play').textContent = 'Pause (Space)';
+  STATE.labExplored.add('lab-earth');
+  updateMastery();
+}
+
+function toggleEarthPlay() {
+  simPlaying = !simPlaying;
+  document.getElementById('sim-play').textContent = simPlaying ? 'Pause (Space)' : 'Play (Space)';
+}
+
+function toggleFreezeMode() {
+  freezeMode = !freezeMode;
+  const btn = document.getElementById('sim-freeze');
+  btn.textContent = freezeMode ? 'Freeze & Predict: ON (F)' : 'Freeze & Predict: OFF (F)';
+  btn.classList.toggle('btn-primary', freezeMode);
+  if (freezeMode) { STATE.labExplored.add('freeze-predict'); updateMastery(); replayQuake(); }
+}
+
+document.getElementById('sim-play').addEventListener('click', toggleEarthPlay);
+document.getElementById('sim-replay').addEventListener('click', replayQuake);
+document.getElementById('sim-freeze').addEventListener('click', toggleFreezeMode);
+document.getElementById('btn-reveal-freeze').addEventListener('click', () => {
+  document.getElementById('freeze-banner').classList.remove('show');
+  simPlaying = true;
+  document.getElementById('sim-play').textContent = 'Pause (Space)';
+});
+document.getElementById('sim-speed').addEventListener('input', function() {
+  simSpeed = parseFloat(this.value);
+  document.getElementById('sim-speed-val').textContent = simSpeed.toFixed(2) + 'x';
+});
+
+earthCanvas.addEventListener('click', e => {
+  const rect = earthCanvas.getBoundingClientRect();
+  const cx = rect.width / 2, cy = rect.height / 2;
+  const mx = e.clientX - rect.left - cx;
+  const my = e.clientY - rect.top - cy;
+  epicentreRad = Math.atan2(my, mx);
+  replayQuake();
+});
+
+function resizeEarthCanvas() {
+  const rect = earthCanvas.getBoundingClientRect();
+  if (!rect.width) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.round(rect.width);
+  const h = Math.round(Math.min(w * 0.92, 560));
+  earthCanvas.width = w * dpr;
+  earthCanvas.height = h * dpr;
+  earthCanvas.style.height = h + 'px';
+  earthCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeEarthCanvas);
+
+function sampleRayAtTime(pts, t) {
+  if (t <= 0) return pts[0];
+  const last = pts[pts.length - 1];
+  if (t >= last.t) return last;
+  for (let i = 1; i < pts.length; i++) {
+    if (pts[i].t >= t) {
+      const p0 = pts[i - 1], p1 = pts[i];
+      const f = (t - p0.t) / Math.max(1e-6, p1.t - p0.t);
+      return { x: p0.x + (p1.x - p0.x) * f, y: p0.y + (p1.y - p0.y) * f };
+    }
+  }
+  return last;
+}
+
+function drawEarthSim() {
+  const w = earthCanvas.clientWidth || 620;
+  const h = earthCanvas.clientHeight || 560;
+  const cx = w / 2, cy = h / 2;
+  const R = Math.min(w, h) * 0.41;
+
+  earthCtx.clearRect(0, 0, w, h);
+
+  // Subtle starfield background
+  earthCtx.fillStyle = '#07080d';
+  earthCtx.fillRect(0, 0, w, h);
+
+  // Rotate coordinate system so (0, -1) aligns with epicentreRad
+  const rot = epicentreRad + Math.PI / 2;
+
+  earthCtx.save();
+  earthCtx.translate(cx, cy);
+
+  // Shadow zone wedges outside Earth
+  if (document.getElementById('chk-shadow').checked) {
+    earthCtx.save();
+    earthCtx.rotate(rot);
+    // S-wave shadow zone (>105 deg from top = -PI/2)
+    const drawArcWedge = (degStart, degEnd, color, rOut) => {
+      const a1 = -Math.PI/2 + degStart * Math.PI/180;
+      const a2 = -Math.PI/2 + degEnd * Math.PI/180;
+      earthCtx.beginPath();
+      earthCtx.arc(0, 0, rOut, a1, a2);
+      earthCtx.arc(0, 0, R + 3, a2, a1, true);
+      earthCtx.closePath();
+      earthCtx.fillStyle = color;
+      earthCtx.fill();
+    };
+    drawArcWedge(105, 255, 'rgba(251, 113, 133, 0.16)', R + 22);
+    drawArcWedge(105, 142, 'rgba(56, 189, 248, 0.25)', R + 14);
+    drawArcWedge(218, 255, 'rgba(56, 189, 248, 0.25)', R + 14);
+    earthCtx.restore();
+  }
+
+  // Earth layers
+  // Crust & Mantle
+  const mGrad = earthCtx.createRadialGradient(0, 0, R * R_OC, 0, 0, R);
+  mGrad.addColorStop(0, '#5a2318');
+  mGrad.addColorStop(0.55, '#3b1d1a');
+  mGrad.addColorStop(0.95, '#251a1c');
+  mGrad.addColorStop(1, '#52525b');
+  earthCtx.beginPath(); earthCtx.arc(0, 0, R, 0, Math.PI * 2);
+  earthCtx.fillStyle = mGrad; earthCtx.fill();
+  earthCtx.lineWidth = 3; earthCtx.strokeStyle = '#9ca3af'; earthCtx.stroke();
+
+  // Liquid Outer Core
+  const ocGrad = earthCtx.createRadialGradient(0, 0, R * R_IC, 0, 0, R * R_OC);
+  ocGrad.addColorStop(0, '#f59e0b');
+  ocGrad.addColorStop(0.65, '#ea580c');
+  ocGrad.addColorStop(1, '#b91c1c');
+  earthCtx.beginPath(); earthCtx.arc(0, 0, R * R_OC, 0, Math.PI * 2);
+  earthCtx.fillStyle = ocGrad; earthCtx.fill();
+  earthCtx.lineWidth = 1.5; earthCtx.strokeStyle = '#fbbf24'; earthCtx.stroke();
+
+  // Solid Inner Core
+  const icGrad = earthCtx.createRadialGradient(0, 0, 2, 0, 0, R * R_IC);
+  icGrad.addColorStop(0, '#fef9c3');
+  icGrad.addColorStop(1, '#facc15');
+  earthCtx.beginPath(); earthCtx.arc(0, 0, R * R_IC, 0, Math.PI * 2);
+  earthCtx.fillStyle = icGrad; earthCtx.fill();
+
+  // Highlight boundary pulse during Freeze & Predict
+  if (freezeTriggered && !simPlaying) {
+    earthCtx.beginPath();
+    earthCtx.arc(0, 0, R * R_OC, 0, Math.PI * 2);
+    earthCtx.strokeStyle = '#fde047';
+    earthCtx.lineWidth = 4;
+    earthCtx.setLineDash([8, 6]);
+    earthCtx.stroke();
+    earthCtx.setLineDash([]);
+  }
+
+  // Draw Seismic Rays & Wavefronts
+  const showP = document.getElementById('chk-p').checked;
+  const showS = document.getElementById('chk-s').checked;
+  const showRays = document.getElementById('chk-rays').checked;
+
+  earthCtx.save();
+  earthCtx.rotate(rot);
+
+  const renderRaySet = (rays, color, glow, width) => {
+    rays.forEach(ray => {
+      if (showRays) {
+        earthCtx.beginPath();
+        let started = false;
+        for (let i = 0; i < ray.pts.length; i++) {
+          const p = ray.pts[i];
+          if (p.t > simTime) break;
+          const px = p.x * R, py = -p.y * R;
+          if (!started) { earthCtx.moveTo(px, py); started = true; }
+          else earthCtx.lineTo(px, py);
+        }
+        const head = sampleRayAtTime(ray.pts, simTime);
+        earthCtx.lineTo(head.x * R, -head.y * R);
+        earthCtx.strokeStyle = color;
+        earthCtx.lineWidth = width;
+        earthCtx.stroke();
+      }
+      // Animated wavefront head pulse
+      if (simTime > 0 && simTime <= ray.maxT + 0.08) {
+        const head = sampleRayAtTime(ray.pts, simTime);
+        earthCtx.beginPath();
+        earthCtx.arc(head.x * R, -head.y * R, simTime > ray.maxT && ray.hitCore ? 5.5 : 4, 0, Math.PI * 2);
+        earthCtx.fillStyle = (simTime > ray.maxT && ray.hitCore) ? '#fde047' : glow;
+        earthCtx.fill();
+      }
+    });
+  };
+
+  if (showP) renderRaySet(P_RAYS, 'rgba(56, 189, 248, 0.78)', '#e0f2fe', 1.8);
+  if (showS) renderRaySet(S_RAYS, 'rgba(251, 113, 133, 0.85)', '#ffe4e6', 2.2);
+
+  // Epicentre starburst
+  earthCtx.beginPath();
+  earthCtx.arc(0, -R, 8, 0, Math.PI * 2);
+  earthCtx.fillStyle = '#ef4444';
+  earthCtx.fill();
+  earthCtx.lineWidth = 2.5;
+  earthCtx.strokeStyle = '#ffffff';
+  earthCtx.stroke();
+
+  // Seismometer stations around perimeter
+  STATIONS.forEach((st, idx) => {
+    const a = -Math.PI / 2 + st.deg * Math.PI / 180;
+    const sx = Math.cos(a) * (R + 2), sy = Math.sin(a) * (R + 2);
+    const active = idx === selectedStation;
+    earthCtx.beginPath();
+    earthCtx.arc(sx, sy, active ? 7.5 : 5.5, 0, Math.PI * 2);
+    earthCtx.fillStyle = active ? '#22c55e' : '#f4f4f5';
+    earthCtx.fill();
+    earthCtx.lineWidth = 2; earthCtx.strokeStyle = '#111'; earthCtx.stroke();
+    // Station label upright
+    earthCtx.save();
+    earthCtx.translate(Math.cos(a) * (R + 26), Math.sin(a) * (R + 26));
+    earthCtx.rotate(-rot);
+    earthCtx.fillStyle = active ? '#4ade80' : '#e4e4e7';
+    earthCtx.font = 'bold 11px system-ui';
+    earthCtx.textAlign = 'center';
+    earthCtx.textBaseline = 'middle';
+    earthCtx.fillText(st.name.split(' ')[1] + ' ' + st.deg + '°', 0, 0);
+    earthCtx.restore();
+  });
+
+  earthCtx.restore(); // end rotation
+
+  // Layer labels (always upright)
+  if (document.getElementById('chk-labels').checked) {
+    earthCtx.textAlign = 'center';
+    earthCtx.font = 'bold 11px system-ui';
+    earthCtx.fillStyle = '#111';
+    earthCtx.fillText('Solid Inner', 0, -4);
+    earthCtx.fillText('Core', 0, 9);
+    earthCtx.fillStyle = '#fff';
+    earthCtx.fillText('Liquid Outer Core', 0, R * 0.37);
+    earthCtx.fillStyle = '#e5e7eb';
+    earthCtx.fillText('Solid Mantle', 0, R * 0.77);
+    earthCtx.fillStyle = '#9ca3af';
+    earthCtx.fillText('Crust', 0, R * 0.94);
+  }
+
+  earthCtx.restore();
+
+  // Legend overlay top-left
+  earthCtx.fillStyle = 'rgba(15,15,22,0.82)';
+  earthCtx.fillRect(10, 10, 190, 56);
+  earthCtx.strokeStyle = '#3f3f46'; earthCtx.strokeRect(10, 10, 190, 56);
+  earthCtx.font = 'bold 11px system-ui';
+  earthCtx.fillStyle = '#38bdf8'; earthCtx.fillText('● P-Wave (Longitudinal, Fast)', 18, 28);
+  earthCtx.fillStyle = '#fb7185'; earthCtx.fillText('● S-Wave (Transverse, Solid)', 18, 46);
+  earthCtx.fillStyle = '#fde047'; earthCtx.fillText('★ Red dot = Earthquake Epicentre', 18, 60);
+
+  // Update clock & seismograms
+  document.getElementById('sim-clock').textContent = `t = ${(simTime * 10.5).toFixed(1)} min`;
+  drawLiveSeismograms();
+}
+
+function drawLiveSeismograms() {
+  STATIONS.forEach((st, idx) => {
+    const c = document.getElementById(`seismo-${idx}`);
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height, mid = h / 2;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#090b10'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#27272a'; ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+
+    const maxX = Math.min(w, (simTime / SIM_MAX_T) * w);
+    ctx.beginPath();
+    for (let x = 0; x <= maxX; x += 2) {
+      const tAtX = (x / w) * SIM_MAX_T;
+      let amp = (Math.sin(x * 0.7) * 0.4);
+      if (st.pArr !== null && tAtX >= st.pArr && tAtX < st.pArr + 0.35) {
+        const dt = tAtX - st.pArr;
+        amp += Math.sin(dt * 95) * 9 * Math.exp(-dt * 7);
+      }
+      if (st.sArr !== null && tAtX >= st.sArr && tAtX < st.sArr + 0.52) {
+        const dt = tAtX - st.sArr;
+        amp += Math.sin(dt * 62) * 16 * Math.exp(-dt * 4.5);
+      }
+      if (x === 0) ctx.moveTo(x, mid + amp);
+      else ctx.lineTo(x, mid + amp);
+    }
+    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    // Arrival markers & status text
+    const statusEl = document.getElementById(`st-status-${idx}`);
+    let stTxt = 'Quiet';
+    if (st.pArr !== null && simTime >= st.pArr) {
+      const px = (st.pArr / SIM_MAX_T) * w;
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(px, 2, 2, h - 4);
+      stTxt = 'P detected';
+    }
+    if (st.sArr !== null && simTime >= st.sArr) {
+      const sx = (st.sArr / SIM_MAX_T) * w;
+      ctx.fillStyle = '#fb7185'; ctx.fillRect(sx, 2, 2, h - 4);
+      stTxt = 'P + S detected';
+    }
+    if (st.pArr === null && simTime > 1.6) stTxt = 'Shadow Zone (None)';
+    else if (st.pArr !== null && st.sArr === null && simTime > 2.0) stTxt = 'P only (No S!)';
+    statusEl.textContent = stTxt;
+  });
+}
+
+let lastFrameTs = 0;
+function animateLoop(ts) {
+  const dt = Math.min(0.05, (ts - lastFrameTs) / 1000 || 0.016);
+  lastFrameTs = ts;
+
+  if (document.getElementById('sec-lab').classList.contains('active')) {
+    if (document.getElementById('lab-earth').classList.contains('active')) {
+      if (simPlaying) {
+        simTime += dt * 0.42 * simSpeed;
+        if (freezeMode && !freezeTriggered && simTime >= FREEZE_T) {
+          simTime = FREEZE_T;
+          freezeTriggered = true;
+          simPlaying = false;
+          document.getElementById('freeze-banner').classList.add('show');
+          document.getElementById('sim-play').textContent = 'Play (Space)';
+        }
+        if (simTime > SIM_MAX_T + 0.5) simTime = 0;
+      }
+      drawEarthSim();
+    }
+    if (document.getElementById('lab-particle').classList.contains('active')) {
+      if (pmPlaying) pmTime += dt * 3.8;
+      drawParticleFrame();
+    }
+  }
+  requestAnimationFrame(animateLoop);
+}
+
+// ---------- 6. SECTION 2B: MICRO-SCALE PARTICLE MOTION ----------
+const pmCanvas = document.getElementById('particle-canvas');
+const pmCtx = pmCanvas.getContext('2d');
+let pmMedium = 'solid';
+let pmPlaying = true;
+let pmTime = 0;
+
+document.getElementById('pm-solid').addEventListener('click', function() {
+  pmMedium = 'solid';
+  this.classList.add('btn-primary');
+  document.getElementById('pm-liquid').classList.remove('btn-primary');
+});
+document.getElementById('pm-liquid').addEventListener('click', function() {
+  pmMedium = 'liquid';
+  this.classList.add('btn-primary');
+  document.getElementById('pm-solid').classList.remove('btn-primary');
+});
+document.getElementById('pm-toggle').addEventListener('click', function() {
+  pmPlaying = !pmPlaying;
+  this.textContent = pmPlaying ? 'Pause' : 'Play';
+});
+
+function drawParticleFrame() {
+  const w = pmCanvas.width, h = pmCanvas.height;
+  pmCtx.clearRect(0, 0, w, h);
+  pmCtx.fillStyle = '#090b10'; pmCtx.fillRect(0, 0, w, h);
+
+  // Divider between P-wave (top) and S-wave (bottom)
+  pmCtx.strokeStyle = '#3f3f46'; pmCtx.lineWidth = 2;
+  pmCtx.beginPath(); pmCtx.moveTo(0, h / 2); pmCtx.lineTo(w, h / 2); pmCtx.stroke();
+
+  pmCtx.font = 'bold 16px system-ui';
+  pmCtx.fillStyle = '#38bdf8';
+  pmCtx.fillText(`P-WAVE (Longitudinal) in ${pmMedium.toUpperCase()} — Energy travels →  |  Particles oscillate ↔ (Parallel)`, 24, 30);
+
+  pmCtx.fillStyle = '#fb7185';
+  pmCtx.fillText(`S-WAVE (Transverse) in ${pmMedium.toUpperCase()} — Energy travels →  |  ${pmMedium === 'solid' ? 'Particles oscillate ↕ (Perpendicular)' : 'BLOCKED! Liquids have no shear bonds'}`, 24, h / 2 + 30);
+
+  const cols = 26, rows = 4;
+  const x0 = 55, dx = (w - 110) / (cols - 1);
+
+  // Top: P-Wave
+  const pSpeed = pmMedium === 'solid' ? 1.45 : 0.95;
+  for (let r = 0; r < rows; r++) {
+    const baseY = 66 + r * 34;
+    for (let c = 0; c < cols; c++) {
+      const baseX = x0 + c * dx;
+      const jitter = pmMedium === 'liquid' ? Math.sin(pmTime * 1.3 + c * 2.1 + r * 3.7) * 3 : 0;
+      const dispX = Math.sin(c * 0.55 - pmTime * pSpeed) * 14;
+      const isTracked = (r === 1 && c === 11);
+      pmCtx.beginPath();
+      pmCtx.arc(baseX + dispX + jitter, baseY + jitter * 0.7, isTracked ? 8 : 5.5, 0, Math.PI * 2);
+      pmCtx.fillStyle = isTracked ? '#facc15' : '#38bdf8';
+      pmCtx.fill();
+    }
+  }
+
+  // Bottom: S-Wave
+  const sPts = [];
+  for (let r = 0; r < rows; r++) {
+    sPts[r] = [];
+    const baseY = h / 2 + 70 + r * 34;
+    for (let c = 0; c < cols; c++) {
+      const baseX = x0 + c * dx;
+      const damp = pmMedium === 'solid' ? 1.0 : Math.exp(-c * 0.55);
+      const dispY = Math.sin(c * 0.52 - pmTime * 1.0) * 18 * damp;
+      const jitter = pmMedium === 'liquid' ? Math.cos(pmTime * 1.7 + c * 1.9 + r * 4.1) * 3.5 : 0;
+      sPts[r][c] = { x: baseX + jitter, y: baseY + dispY + jitter * 0.6 };
+    }
+  }
+  // Draw rigid shear bonds in solid
+  if (pmMedium === 'solid') {
+    pmCtx.strokeStyle = 'rgba(251, 113, 133, 0.35)';
+    pmCtx.lineWidth = 1.5;
+    for (let r = 0; r < rows; r++) {
+      pmCtx.beginPath();
+      for (let c = 0; c < cols; c++) {
+        if (c === 0) pmCtx.moveTo(sPts[r][c].x, sPts[r][c].y);
+        else pmCtx.lineTo(sPts[r][c].x, sPts[r][c].y);
+      }
+      pmCtx.stroke();
+    }
+  }
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const isTracked = (r === 1 && c === 11);
+      pmCtx.beginPath();
+      pmCtx.arc(sPts[r][c].x, sPts[r][c].y, isTracked ? 8 : 5.5, 0, Math.PI * 2);
+      pmCtx.fillStyle = isTracked ? '#facc15' : (pmMedium === 'solid' ? '#fb7185' : '#71717a');
+      pmCtx.fill();
+    }
+  }
+}
+
+// ---------- 7. SECTION 2C: S-P LAG & 3-STATION TRIANGULATION ----------
+const lagSlider = document.getElementById('lag-dist');
+lagSlider.addEventListener('input', drawLagCanvas);
+
+function drawLagCanvas() {
+  const d = parseFloat(lagSlider.value);
+  document.getElementById('lag-dist-val').textContent = `${d} km`;
+  const vP = 8.0, vS = 4.5;
+  const tP = d / vP;
+  const tS = d / vS;
+  const lag = tS - tP;
+
+  const c = document.getElementById('lag-canvas');
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height, mid = h * 0.52;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#090b10'; ctx.fillRect(0, 0, w, h);
+
+  const maxT = 600; // seconds
+  // Grid
+  ctx.strokeStyle = '#1f2937'; ctx.fillStyle = '#9ca3af'; ctx.font = '11px system-ui';
+  for (let sec = 0; sec <= maxT; sec += 100) {
+    const x = 35 + (sec / maxT) * (w - 55);
+    ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, h - 25); ctx.stroke();
+    ctx.fillText(sec + 's', x - 10, h - 8);
+  }
+  // Trace
+  ctx.beginPath();
+  for (let px = 35; px <= w - 20; px += 1.5) {
+    const t = ((px - 35) / (w - 55)) * maxT;
+    let amp = Math.sin(px * 0.8) * 1.2;
+    if (t >= tP && t < tP + 40) amp += Math.sin((t - tP) * 1.9) * 20 * Math.exp(-(t - tP) / 14);
+    if (t >= tS && t < tS + 75) amp += Math.sin((t - tS) * 1.2) * 38 * Math.exp(-(t - tS) / 24);
+    if (px === 35) ctx.moveTo(px, mid + amp); else ctx.lineTo(px, mid + amp);
+  }
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.6; ctx.stroke();
+
+  const xP = 35 + (tP / maxT) * (w - 55);
+  const xS = 35 + (tS / maxT) * (w - 55);
+  ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(xP, 18); ctx.lineTo(xP, h - 25); ctx.stroke();
+  ctx.fillStyle = '#38bdf8'; ctx.fillText(`P (${tP.toFixed(0)}s)`, xP + 4, 28);
+  ctx.strokeStyle = '#fb7185'; ctx.beginPath(); ctx.moveTo(xS, 18); ctx.lineTo(xS, h - 25); ctx.stroke();
+  ctx.fillStyle = '#fb7185'; ctx.fillText(`S (${tS.toFixed(0)}s)`, xS + 4, 28);
+
+  // Lag arrow
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(xP, 44); ctx.lineTo(xS, 44); ctx.stroke();
+  ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px system-ui';
+  ctx.fillText(`Lag Δt = ${lag.toFixed(1)} s`, (xP + xS) / 2 - 36, 39);
+
+  document.getElementById('lag-math').innerHTML = `
+    <strong>Worked AQA Physics Calculation (t = s ÷ v):</strong><br>
+    • P-wave arrival time: <code>t<sub>P</sub> = ${d} ÷ 8.0 = <strong>${tP.toFixed(1)} s</strong></code><br>
+    • S-wave arrival time: <code>t<sub>S</sub> = ${d} ÷ 4.5 = <strong>${tS.toFixed(1)} s</strong></code><br>
+    • <strong>S–P Time Lag:</strong> <code>${tS.toFixed(1)} − ${tP.toFixed(1)} = <strong>${lag.toFixed(1)} s</strong></code> (Notice: doubling distance doubles the lag!)
+  `;
+}
+
+// 3-Station Triangulation
+const TRI_STATIONS = [
+  { name:'Station A (North-West)', x: 115, y: 85, color: '#38bdf8' },
+  { name:'Station B (East)', x: 430, y: 120, color: '#fb7185' },
+  { name:'Station C (South)', x: 245, y: 275, color: '#facc15' }
+];
+let triTarget = { x: 265, y: 155 };
+let triRadii = [80, 80, 80];
+let triSolved = false;
+
+function newTriQuake() {
+  triTarget = { x: 165 + Math.random() * 210, y: 95 + Math.random() * 145 };
+  triRadii = [60, 60, 60];
+  triSolved = false;
+  renderTriControls();
+  drawTriCanvas();
+  document.getElementById('tri-status').className = 'feedback-box';
+}
+
+function renderTriControls() {
+  const box = document.getElementById('tri-controls');
+  box.innerHTML = TRI_STATIONS.map((s, i) => {
+    const trueDistPx = Math.hypot(s.x - triTarget.x, s.y - triTarget.y);
+    const km = Math.round(trueDistPx * 5);
+    const lag = (km / 4.5 - km / 8.0).toFixed(1);
+    return `
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+        <span style="color:${s.color};font-weight:700;min-width:170px;">${s.name}</span>
+        <span class="muted" style="font-size:0.8rem;">Target: <strong>${km} km</strong> (Δt=${lag}s)</span>
+        <input type="range" min="20" max="320" value="${triRadii[i]}" style="flex:1;min-width:110px;" oninput="updateTriRadius(${i}, this.value)">
+        <strong id="tri-val-${i}" style="min-width:60px;">${Math.round(triRadii[i]*5)} km</strong>
+      </div>`;
+  }).join('');
+}
+
+window.updateTriRadius = function(i, val) {
+  triRadii[i] = parseFloat(val);
+  document.getElementById(`tri-val-${i}`).textContent = `${Math.round(triRadii[i] * 5)} km`;
+  drawTriCanvas();
+  checkTriSolve();
+};
+
+function drawTriCanvas() {
+  const c = document.getElementById('tri-canvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, c.width, c.height);
+  // Subtle map grid
+  ctx.strokeStyle = '#1f2937'; ctx.lineWidth = 1;
+  for (let x = 0; x < c.width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke(); }
+  for (let y = 0; y < c.height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+
+  TRI_STATIONS.forEach((s, i) => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, triRadii[i], 0, Math.PI * 2);
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.fillStyle = s.color + '18'; ctx.fill();
+
+    ctx.beginPath(); ctx.arc(s.x, s.y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = s.color; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui';
+    ctx.fillText(s.name.split(' ')[1], s.x + 9, s.y + 4);
+  });
+
+  if (triSolved) {
+    ctx.beginPath(); ctx.arc(triTarget.x, triTarget.y, 9, 0, Math.PI * 2);
+    ctx.fillStyle = '#ef4444'; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px system-ui';
+    ctx.fillText('EPICENTRE PINPOINTED!', triTarget.x + 12, triTarget.y + 4);
+  }
+}
+
+function checkTriSolve() {
+  const ok = TRI_STATIONS.every((s, i) => Math.abs(triRadii[i] - Math.hypot(s.x - triTarget.x, s.y - triTarget.y)) <= 8);
+  if (ok && !triSolved) {
+    triSolved = true;
+    drawTriCanvas();
+    celebrateCorrect();
+    STATE.labExplored.add('triangulation');
+    updateMastery();
+    const box = document.getElementById('tri-status');
+    box.className = 'feedback-box ok';
+    box.innerHTML = '<strong>Epicentre Pinpointed!</strong> Because three circles intersect at one unique point, seismologists always need at least <strong>3 seismometer stations</strong> to locate an earthquake epicentre.';
+  }
+}
+document.getElementById('tri-new').addEventListener('click', newTriQuake);
+
+// ---------- 8. SECTION 3: PREDICT, APPLY & TEST ----------
+document.querySelectorAll('[data-qmode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-qmode]').forEach(b => b.classList.remove('btn-primary'));
+    btn.classList.add('btn-primary');
+    ['predict', 'dropdown', 'apply'].forEach(m => {
+      document.getElementById('qmode-' + m).style.display = (btn.dataset.qmode === m) ? 'block' : 'none';
+    });
+    if (btn.dataset.qmode === 'predict') drawPredictCanvas(false);
+  });
+});
+
+function recordQuizOutcome(isCorrect) {
+  STATE.quizAttempts++;
+  if (isCorrect) {
+    STATE.quizCorrect++;
+    STATE.quizStreak++;
+    STATE.bestStreak = Math.max(STATE.bestStreak, STATE.quizStreak);
+    celebrateCorrect();
+  } else {
+    STATE.quizStreak = 0;
+    alertIncorrect();
+  }
+  document.getElementById('q-score').textContent = STATE.quizCorrect;
+  document.getElementById('q-streak').textContent = STATE.quizStreak;
+  document.getElementById('q-acc').textContent = Math.round((STATE.quizCorrect / Math.max(1, STATE.quizAttempts)) * 100) + '%';
+  updateMastery();
+}
+
+// Mode 1: Predict the Outcome (6 scenarios)
+const PREDICT_QS = [
+  {
+    title: 'Detector at 40° (Solid Mantle Path)',
+    deg: 40, planet: 'earth',
+    q: 'An earthquake happens at the red star (0°). A seismometer sits at 40° around the Earth. What will it detect?',
+    hint: 'Hint: Waves travelling to 40° stay entirely inside the solid mantle — they never hit the outer core.',
+    options: [
+      { text:'P-waves arrive first, followed shortly by S-waves', ok:true, fb:'Spot on! Both P-waves and S-waves travel through the solid mantle. Because P-waves are faster, they always arrive first.' },
+      { text:'S-waves arrive first, followed by P-waves', ok:false, fb:'Incorrect — P-waves (Primary) always travel faster than S-waves (Secondary), so P-waves ALWAYS arrive first.' },
+      { text:'Only P-waves arrive; S-waves are blocked', ok:false, fb:'Incorrect — S-waves are only blocked beyond ~105° where paths enter the liquid outer core. At 40°, the path stays in the solid mantle.' },
+      { text:'No seismic waves arrive at 40°', ok:false, fb:'Incorrect — 40° is well outside any shadow zone. Both wave types reach this station cleanly.' }
+    ]
+  },
+  {
+    title: 'Detector at 120° (P-Wave & S-Wave Shadow Zone)',
+    deg: 120, planet: 'earth',
+    q: 'A seismometer is placed at 120° from the epicentre. Predict what this station detects.',
+    hint: 'Hint: 120° lies inside the 105°–142° zone caused by the liquid outer core boundary.',
+    options: [
+      { text:'Neither direct P-waves nor S-waves are detected', ok:true, fb:'Correct! 120° sits inside BOTH shadow zones: S-waves are blocked by the liquid outer core, and P-waves refract sharply inward so they emerge beyond 142°.' },
+      { text:'Only S-waves are detected', ok:false, fb:'Incorrect — S-waves cannot travel through the liquid outer core, so NO S-waves can ever reach beyond 105°.' },
+      { text:'Strong P-waves and S-waves arrive together', ok:false, fb:'Incorrect — Beyond 105°, rays encounter the liquid outer core, blocking S-waves and refracting P-waves sharply away from 105°–142°.' },
+      { text:'Strong direct P-waves arrive, but no S-waves', ok:false, fb:'Close thinking on S-waves, but 120° is inside the P-wave shadow zone (105°–142°)! Direct core-refracted P-waves only re-emerge beyond ~142°.' }
+    ]
+  },
+  {
+    title: 'Detector at 165° (Opposite Side of Earth)',
+    deg: 165, planet: 'earth',
+    q: 'A seismometer sits at 165° on the far side of Earth. Predict which waves reach it.',
+    hint: 'Hint: Rays reaching 165° must pass directly through the liquid outer core.',
+    options: [
+      { text:'Only P-waves are detected; NO S-waves arrive', ok:true, fb:'Excellent! Longitudinal P-waves can pass through the liquid outer core (refracting as they enter and leave), whereas transverse S-waves cannot pass through liquids.' },
+      { text:'Both P-waves and S-waves arrive with a huge time lag', ok:false, fb:'Incorrect — S-waves are transverse and cannot travel through the liquid outer core, so they cannot reach 165°.' },
+      { text:'Only S-waves arrive because P-waves are absorbed', ok:false, fb:'Incorrect — You have them swapped! P-waves travel through solids and liquids; S-waves only travel through solids.' },
+      { text:'No waves can ever reach the opposite side of Earth', ok:false, fb:'Incorrect — P-waves travel right through the liquid outer core and solid inner core to emerge from 142° to 180°.' }
+    ]
+  },
+  {
+    title: 'Detector at 90° vs 30° (Comparing Arrival Gaps)',
+    deg: 90, planet: 'earth',
+    q: 'Station X is at 90° and Station Y is at 30°. Both detect P-waves and S-waves. How does Station X’s seismogram compare to Station Y’s?',
+    hint: 'Hint: Think about two runners at different speeds — what happens to the gap between them over a longer race?',
+    options: [
+      { text:'Station X records a much LARGER time gap between P- and S-wave arrivals', ok:true, fb:'Correct! Because P-waves travel faster than S-waves, the further they travel, the further ahead the P-wave gets — creating a larger S–P time lag.' },
+      { text:'Station X records the exact same S–P time gap as Station Y', ok:false, fb:'Incorrect — S–P lag increases proportionally with distance because the faster P-wave continually pulls further ahead of the slower S-wave.' },
+      { text:'Station X detects S-waves before P-waves', ok:false, fb:'Incorrect — P-waves are always faster than S-waves in the mantle, so P-waves always arrive first.' },
+      { text:'Station X records a SMALLER time gap between P- and S-wave arrivals', ok:false, fb:'Incorrect — A smaller gap means the station is closer to the epicentre, not further away.' }
+    ]
+  },
+  {
+    title: 'Exoplanet AO3: Completely Solid Core',
+    deg: 170, planet: 'solid',
+    q: 'Astronomers land seismometers on Planet Nova, which has a COMPLETELY SOLID core (no liquid outer core). What would a detector at 170° record?',
+    hint: 'Hint: Ask yourself what happens to S-waves when there is NO liquid layer blocking them.',
+    options: [
+      { text:'BOTH P-waves and S-waves would be detected at 170°', ok:true, fb:'Brilliant AQA AO3 deduction! With no liquid layer to block them, transverse S-waves would pass straight through the solid interior and arrive at 170° after the P-waves.' },
+      { text:'No S-waves would arrive because cores always block S-waves', ok:false, fb:'Incorrect — Earth’s outer core blocks S-waves ONLY because it is liquid, not simply because it is a core. A completely solid core lets S-waves pass!' },
+      { text:'Only S-waves would arrive; P-waves need a liquid to travel', ok:false, fb:'Incorrect — P-waves travel through BOTH solids and liquids (in fact they travel even faster in solids).' },
+      { text:'Neither wave would travel through a solid planet', ok:false, fb:'Incorrect — Both longitudinal P-waves and transverse S-waves travel very well through solid rock and metal.' }
+    ]
+  },
+  {
+    title: 'Earth’s Mantle Curvature',
+    deg: 70, planet: 'earth',
+    q: 'Why do the P-wave and S-wave rays reaching 70° follow smoothly curved paths instead of straight lines?',
+    hint: 'Hint: Think about how rock density changes as you go deeper inside the mantle.',
+    options: [
+      { text:'Density increases gradually with depth, changing wave speed and causing continuous refraction', ok:true, fb:'Textbook AQA answer! Increasing density with depth increases wave speed gradually, causing continuous refraction into smooth curved paths.' },
+      { text:'Earth’s gravity pulls the seismic waves downward', ok:false, fb:'Incorrect — In fact, the paths curve back UPWARD toward the surface! The cause is refraction due to gradually changing density and wave speed.' },
+      { text:'The mantle is liquid magma so waves swirl in convection currents', ok:false, fb:'Incorrect — Watch out for that classic AQA myth! The mantle is solid rock; gradual refraction due to density changes curves the rays.' },
+      { text:'The waves bounce off the solid crust repeatedly', ok:false, fb:'Incorrect — The smooth curve occurs continuously inside the mantle due to refraction, not sharp crust reflections.' }
+    ]
+  }
+];
+
+let predIdx = 0;
+function renderPredictQuestion() {
+  const item = PREDICT_QS[predIdx];
+  document.getElementById('pred-title').textContent = `Scenario ${predIdx + 1} of ${PREDICT_QS.length}: ${item.title}`;
+  document.getElementById('pred-tag').textContent = item.planet === 'solid' ? 'AQA AO3 Exoplanet' : 'Earth Detector Prediction';
+  document.getElementById('pred-question').textContent = item.q;
+  document.getElementById('pred-hint').textContent = STATE.tier === 'scaffolded' ? item.hint : 'AQA Higher Mode: Predict using your knowledge of wave types & Earth’s core.';
+
+  const shuffled = shuffleArray(item.options);
+  const cBox = document.getElementById('pred-choices');
+  cBox.innerHTML = '';
+  const fb = document.getElementById('pred-feedback');
+  fb.className = 'feedback-box';
+  fb.innerHTML = '';
+
+  shuffled.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'choice-btn';
+    b.textContent = opt.text;
+    b.addEventListener('click', () => {
+      cBox.querySelectorAll('.choice-btn').forEach(x => x.disabled = true);
+      b.classList.add(opt.ok ? 'correct' : 'wrong');
+      fb.className = 'feedback-box ' + (opt.ok ? 'ok' : 'err');
+      fb.innerHTML = `<strong>${opt.ok ? 'Correct!' : 'Not quite — Diagnostic Feedback:'}</strong> ${opt.fb}` +
+        (opt.ok ? '' : ' <br><button class="btn btn-sm" style="margin-top:0.5rem;" onclick="renderPredictQuestion()">Try Again</button>');
+      recordQuizOutcome(opt.ok);
+      if (opt.ok) STATE.answeredPredict[predIdx] = true;
+      drawPredictCanvas(true);
+    });
+    cBox.appendChild(b);
+  });
+  drawPredictCanvas(false);
+}
+
+function drawPredictCanvas(reveal) {
+  const c = document.getElementById('pred-canvas');
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height, cx = w / 2, cy = h / 2, R = 152;
+  const item = PREDICT_QS[predIdx];
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#07080d'; ctx.fillRect(0, 0, w, h);
+
+  // Earth/Planet
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.fillStyle = '#3b1d1a'; ctx.fill();
+  ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  ctx.beginPath(); ctx.arc(cx, cy, R * R_OC, 0, Math.PI * 2);
+  ctx.fillStyle = item.planet === 'solid' ? '#64748b' : '#dc2626'; ctx.fill();
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  if (item.planet !== 'solid') {
+    ctx.beginPath(); ctx.arc(cx, cy, R * R_IC, 0, Math.PI * 2);
+    ctx.fillStyle = '#facc15'; ctx.fill();
+  }
+
+  // Labels
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(item.planet === 'solid' ? 'SOLID CORE' : 'LIQUID OUTER CORE', cx, cy + (item.planet === 'solid' ? 4 : 46));
+  ctx.fillStyle = '#d4d4d8';
+  ctx.fillText('SOLID MANTLE', cx, cy + R * 0.78);
+
+  // Epicentre at top
+  ctx.beginPath(); ctx.arc(cx, cy - R, 7, 0, Math.PI * 2);
+  ctx.fillStyle = '#ef4444'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fca5a5'; ctx.fillText('Epicentre (0°)', cx, cy - R - 14);
+
+  // Detector position
+  const ang = -Math.PI / 2 + item.deg * Math.PI / 180;
+  const dx = cx + Math.cos(ang) * R, dy = cy + Math.sin(ang) * R;
+  ctx.beginPath(); ctx.arc(dx, dy, 8, 0, Math.PI * 2);
+  ctx.fillStyle = '#22c55e'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.stroke();
+  ctx.fillStyle = '#4ade80';
+  ctx.fillText(`Detector (${item.deg}°)`, cx + Math.cos(ang) * (R + 28), cy + Math.sin(ang) * (R + 24));
+
+  // Confirming wave rays when revealed
+  if (reveal) {
+    ctx.lineWidth = 2.5;
+    if (item.deg < 105) {
+      // Curved P & S through mantle
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.quadraticCurveTo(cx + 60, cy - 30, dx, dy); ctx.stroke();
+      ctx.strokeStyle = '#fb7185'; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.quadraticCurveTo(cx + 48, cy - 18, dx, dy); ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (item.deg === 120) {
+      // Refracted P past 142 and blocked S
+      const a148 = -Math.PI / 2 + 148 * Math.PI / 180;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx + 35, cy - 68); ctx.lineTo(cx + 15, cy + 75); ctx.lineTo(cx + Math.cos(a148) * R, cy + Math.sin(a148) * R); ctx.stroke();
+      ctx.strokeStyle = '#fb7185'; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx + 32, cy - 72); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#facc15'; ctx.fillText('Shadow Zone!', dx - 40, dy - 14);
+    } else if (item.planet === 'solid') {
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(dx, dy); ctx.stroke();
+      ctx.strokeStyle = '#fb7185'; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(cx + 4, cy - R); ctx.lineTo(dx + 4, dy); ctx.stroke();
+      ctx.setLineDash([]);
+    } else {
+      // 165 deg on Earth: P through core, S blocked
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx + 16, cy - R * R_OC); ctx.lineTo(cx + 10, cy + R * R_OC); ctx.lineTo(dx, dy); ctx.stroke();
+      ctx.strokeStyle = '#fb7185'; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx + 16, cy - R * R_OC); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fb7185'; ctx.fillText('S blocked!', cx + 52, cy - R * R_OC);
+    }
+  }
+}
+
+document.getElementById('pred-prev').addEventListener('click', () => { predIdx = (predIdx - 1 + PREDICT_QS.length) % PREDICT_QS.length; renderPredictQuestion(); });
+document.getElementById('pred-next').addEventListener('click', () => { predIdx = (predIdx + 1) % PREDICT_QS.length; renderPredictQuestion(); });
+
+// Mode 2: Randomised Drop-Down Matrix & Cloze (Fisher-Yates shuffled every load/reset!)
+const MATRIX_ROWS = [
+  { prop:'Type of Wave', pAns:'Longitudinal', sAns:'Transverse', opts:['Longitudinal','Transverse','Electromagnetic','Standing'], why:'P-waves are longitudinal; S-waves are transverse.' },
+  { prop:'Direction of Particle Oscillation', pAns:'Parallel to energy transfer', sAns:'Perpendicular to energy transfer', opts:['Parallel to energy transfer','Perpendicular to energy transfer','Circular around the core','Random with no pattern'], why:'Longitudinal waves oscillate parallel to energy transfer; transverse waves oscillate at 90° (perpendicular).' },
+  { prop:'States of Matter They Travel Through', pAns:'Solids and liquids', sAns:'Solids only', opts:['Solids and liquids','Solids only','Liquids only','Gases only'], why:'P-waves travel through both solids and liquids; S-waves only travel through solids.' },
+  { prop:'Relative Speed & Arrival Order', pAns:'Faster (arrives first)', sAns:'Slower (arrives second)', opts:['Faster (arrives first)','Slower (arrives second)','Same speed as light','Identical speed to each other'], why:'P-waves (Primary) always travel faster than S-waves (Secondary) and arrive first.' },
+  { prop:'Shadow Zone Location', pAns:'Between 105° and 142°', sAns:'Everywhere beyond 105°', opts:['Between 105° and 142°','Everywhere beyond 105°','Only at 0° epicentre','No shadow zone exists'], why:'P-waves refract sharply creating a 105°–142° shadow zone; S-waves cannot cross the liquid outer core so none arrive beyond 105°.' }
+];
+
+const CLOZE_ITEMS = [
+  { before:'Earthquakes produce seismic waves that travel through the Earth. Because the Earth’s mantle is ', ans:'solid', opts:['solid','liquid','hollow','gaseous'], why:'The mantle is solid rock, allowing both P-waves and S-waves through.' },
+  { before:', both P-waves and S-waves pass through it. As depth increases, rock density increases, causing wave speed to change and the paths to curve smoothly due to ', ans:'refraction', opts:['refraction','evaporation','diffraction','absorption'], why:'Speed changes in gradually changing density cause continuous refraction.' },
+  { before:'. Beyond an angle of 105° from the epicentre, seismometers detect ', ans:'no S-waves', opts:['no S-waves','only S-waves','faster S-waves','no waves at all'], why:'S-waves are completely blocked beyond 105°.' },
+  { before:'. Because transverse S-waves cannot travel through a liquid, this proves that Earth’s outer core is ', ans:'liquid', opts:['liquid','solid rock','empty space','frozen iron'], why:'The S-wave shadow zone is AQA’s primary evidence for a liquid outer core.' },
+  { before:'. Meanwhile, P-waves cross the boundary and bend sharply inward, creating a P-wave shadow zone between 105° and 142°. Faint P-waves detected inside the shadow zone provide evidence for a ', ans:'solid inner core', opts:['solid inner core','second liquid mantle','hollow centre','magnetic crust'], why:'Refraction/reflection off a dense solid inner core explains weak P-waves detected in the shadow zone.' }
+];
+
+function makeShuffledSelect(id, ans, opts, why) {
+  const shuffled = shuffleArray(opts);
+  const optionsHtml = `<option value="">-- Choose an answer --</option>` +
+    shuffled.map(o => `<option value="${escapeHTML(o)}">${escapeHTML(o)}</option>`).join('');
+  return `<select class="quiz-sel" id="${id}" data-ans="${escapeHTML(ans)}" data-why="${escapeHTML(why)}">${optionsHtml}</select>`;
+}
+
+function buildDropdownQuiz() {
+  const tbl = document.getElementById('dd-matrix');
+  let html = `<thead><tr><th>Property</th><th style="color:var(--p-color);">P-Waves (Primary)</th><th style="color:var(--s-color);">S-Waves (Secondary)</th></tr></thead><tbody>`;
+  MATRIX_ROWS.forEach((r, i) => {
+    html += `<tr><td><strong>${r.prop}</strong></td><td>${makeShuffledSelect('mp-'+i, r.pAns, r.opts, r.why)}</td><td>${makeShuffledSelect('ms-'+i, r.sAns, r.opts, r.why)}</td></tr>`;
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+
+  const cloze = document.getElementById('dd-cloze');
+  cloze.innerHTML = CLOZE_ITEMS.map((c, i) =>
+    `${c.before}${makeShuffledSelect('cl-'+i, c.ans, c.opts, c.why)}`
+  ).join('') + '.';
+
+  document.getElementById('dd-feedback').className = 'feedback-box';
+  document.getElementById('dd-feedback').innerHTML = '';
+}
+
+document.getElementById('dd-reshuffle').addEventListener('click', buildDropdownQuiz);
+document.getElementById('dd-check').addEventListener('click', () => {
+  const selects = document.querySelectorAll('#qmode-dropdown select.quiz-sel');
+  let right = 0, total = selects.length;
+  const wrongNotes = [];
+  selects.forEach(s => {
+    s.classList.remove('correct', 'wrong');
+    if (s.value === s.dataset.ans) {
+      s.classList.add('correct'); right++;
+    } else {
+      s.classList.add('wrong');
+      if (!wrongNotes.includes(s.dataset.why)) wrongNotes.push(s.dataset.why);
+    }
+  });
+  STATE.ddScore = Math.max(STATE.ddScore, right);
+  const allOk = (right === total);
+  recordQuizOutcome(allOk);
+  const fb = document.getElementById('dd-feedback');
+  fb.className = 'feedback-box ' + (allOk ? 'ok' : 'err');
+  fb.innerHTML = allOk
+    ? `<strong>Perfect ${right}/${total}!</strong> Every P-wave, S-wave, and core-evidence statement is AQA exam-ready.`
+    : `<strong>You scored ${right}/${total}.</strong> Review the highlighted red menus:<ul style="margin:0.45rem 0 0 1.2rem;">${wrongNotes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+});
+
+// Mode 3: Applied Contexts & AO2/AO3 (10 questions)
+const APPLY_QS = [
+  { tag:'AQA Calculation (s = v × t)', q:'A P-wave travels at 8.0 km/s through the Earth’s crust. How far does it travel in 45 seconds?', hint:'Rearrange/use distance = speed × time.', opts:[{t:'360 km',ok:true,fb:'Correct! s = 8.0 km/s × 45 s = 360 km.'},{t:'5.6 km',ok:false,fb:'Incorrect — you divided instead of multiplying! Distance = speed × time = 8.0 × 45.'},{t:'53 km',ok:false,fb:'Incorrect — you added 8 + 45 instead of multiplying speed × time.'},{t:'180 km',ok:false,fb:'Incorrect — check your multiplication: 8 × 45 = 360 km.'}] },
+  { tag:'AQA Calculation (t = s ÷ v)', q:'An earthquake epicentre is 720 km from a seismometer. An S-wave travels at 4.5 km/s. How long does the S-wave take to arrive?', hint:'Use time = distance ÷ speed.', opts:[{t:'160 s',ok:true,fb:'Spot on! t = 720 ÷ 4.5 = 160 s.'},{t:'90 s',ok:false,fb:'Incorrect — 720 ÷ 8.0 = 90 s would be the faster P-wave, not the S-wave at 4.5 km/s!'},{t:'3240 s',ok:false,fb:'Incorrect — you multiplied distance × speed. Time = distance ÷ speed.'},{t:'120 s',ok:false,fb:'Incorrect — check 720 ÷ 4.5 carefully (= 160 s).'}] },
+  { tag:'Seismogram Interpretation', q:'Station 1 records an S–P arrival lag of 18 seconds. Station 2 records an S–P arrival lag of 64 seconds for the same earthquake. Which station is closer to the epicentre?', hint:'Does the gap between a fast wave and slow wave shrink or grow over distance?', opts:[{t:'Station 1 is closer to the epicentre',ok:true,fb:'Correct! A smaller S–P time lag means the faster P-wave had less time to pull ahead of the slower S-wave.'},{t:'Station 2 is closer to the epicentre',ok:false,fb:'Incorrect — a larger time lag (64 s) means the waves travelled much further so the P-wave pulled far ahead.'},{t:'Both stations are the exact same distance away',ok:false,fb:'Incorrect — equal distances produce equal S–P lags.'},{t:'Station 2 must be in the S-wave shadow zone',ok:false,fb:'Incorrect — Station 2 detected an S-wave (giving a 64 s lag), so it cannot be in the S-wave shadow zone.'}] },
+  { tag:'Earth Core Size Evidence', q:'How do scientists estimate the RADIUS (size) of Earth’s liquid outer core?', hint:'Think about the angle where S-waves stop being detected.', opts:[{t:'By measuring the angular width of the S-wave shadow zone (beyond 105°)',ok:true,fb:'Correct! A larger liquid core would cast a wider S-wave shadow zone; geometry of the 105° boundary reveals the core radius.'},{t:'By drilling down 3,000 km with a thermal probe',ok:false,fb:'Incorrect — humans have only drilled ~12 km deep! Seismic waves provide indirect evidence.'},{t:'By measuring earthquake magnitude on the Richter scale',ok:false,fb:'Incorrect — magnitude measures energy released, not the size of the core.'},{t:'By timing surface winds after a volcanic eruption',ok:false,fb:'Incorrect — winds have nothing to do with Earth’s deep interior.'}] },
+  { tag:'AQA AO3 — Planetary Deduction', q:'A Mars lander detects strong P-waves at 160° from a "marsquake", but ZERO S-waves beyond 102°. What does this suggest about Mars?', hint:'Compare this directly with Earth’s 105° S-wave shadow zone.', opts:[{t:'Mars has a liquid core that blocks transverse S-waves',ok:true,fb:'Excellent AQA AO3 reasoning! An S-wave shadow zone beyond 102° while P-waves still cross to 160° is strong evidence of a liquid core.'},{t:'Mars is completely hollow inside',ok:false,fb:'Incorrect — P-waves cannot travel across a vacuum/hollow void, yet P-waves reached 160°.'},{t:'Mars is 100% solid rock all the way to the centre',ok:false,fb:'Incorrect — if Mars were completely solid, S-waves would also reach 160°.'},{t:'Mars has no crust or mantle',ok:false,fb:'Incorrect — S-waves were detected up to 102°, proving a solid mantle exists.'}] },
+  { tag:'Wave Physics Reasoning', q:'Why do P-waves change speed when they enter the liquid outer core from the solid mantle?', hint:'Recall the AQA spec statement on P-waves in solids vs liquids.', opts:[{t:'P-waves travel at different speeds in solids and liquids due to changes in density and elasticity',ok:true,fb:'Correct! AQA explicitly requires knowing P-waves travel at different speeds through solids and liquids, causing sharp refraction at the core boundary.'},{t:'P-waves turn into transverse waves inside the core',ok:false,fb:'Incorrect — P-waves remain longitudinal; they slow down and refract at the boundary.'},{t:'Liquid iron heats up P-waves so they stop moving',ok:false,fb:'Incorrect — P-waves are NOT stopped by liquids; they slow down and pass right through.'},{t:'P-waves lose all their frequency at boundaries',ok:false,fb:'Incorrect — wave frequency stays constant during refraction; speed and wavelength change.'}] },
+  { tag:'Misconception Check', q:'A student writes in an AQA exam: "S-waves travel through the liquid mantle until they hit the crust." What is the major physics mistake?', hint:'Check the state of matter of the mantle!', opts:[{t:'The mantle is SOLID, not liquid — S-waves cannot travel through liquids',ok:true,fb:'Spot on! Calling the mantle "liquid" contradicts the fact that S-waves pass through it.'},{t:'S-waves actually travel through liquids, not solids',ok:false,fb:'Incorrect — S-waves are transverse and ONLY travel through solids.'},{t:'Earth has no mantle between the crust and core',ok:false,fb:'Incorrect — the mantle makes up the majority of Earth’s volume.'},{t:'S-waves only exist in oceans',ok:false,fb:'Incorrect — S-waves cannot travel through liquid ocean water at all!'}] },
+  { tag:'Triangulation Application', q:'What is the MINIMUM number of seismometer stations needed to pinpoint the exact location of an earthquake epicentre on a map?', hint:'Think about how circles intersect in 2D.', opts:[{t:'3 seismometer stations',ok:true,fb:'Correct! One circle gives infinite points, two circles intersect at two points, and a 3rd circle narrows it down to one unique epicentre.'},{t:'1 seismometer station',ok:false,fb:'Incorrect — 1 station gives distance (a circle), not direction.'},{t:'2 seismometer stations',ok:false,fb:'Incorrect — 2 overlapping circles intersect at TWO possible locations.'},{t:'10 seismometer stations',ok:false,fb:'Incorrect — more stations improve accuracy, but the minimum required is 3.'}] },
+  { tag:'Particle Oscillation', q:'A seismic wave travels horizontally from West to East through solid rock. Rock particles vibrate strictly North–South (side to side). What type of wave is this?', hint:'North–South is at 90° (perpendicular) to West–East.', opts:[{t:'An S-wave (transverse seismic wave)',ok:true,fb:'Correct! North–South oscillation is perpendicular to the West–East wave travel direction, which defines a transverse S-wave.'},{t:'A P-wave (longitudinal seismic wave)',ok:false,fb:'Incorrect — a P-wave travelling West–East would make particles oscillate West–East (parallel), not North–South.'},{t:'A sound wave in air',ok:false,fb:'Incorrect — sound waves are longitudinal, not transverse.'},{t:'A liquid core wave',ok:false,fb:'Incorrect — transverse S-waves only travel through solids.'}] },
+  { tag:'AQA Evidence — Inner Core', q:'Which seismic observation provides evidence that Earth has a SOLID INNER CORE inside the liquid outer core?', hint:'Think about faint P-waves detected where simple liquid-only models predict silence.', opts:[{t:'Faint P-waves refracted/reflected inside the P-wave shadow zone and arriving earlier across the centre',ok:true,fb:'Top-grade AQA Higher knowledge! Weak P-waves refracted by a dense solid inner core arrive inside the shadow zone and travel faster across the centre.'},{t:'S-waves travelling straight through the centre to 180°',ok:false,fb:'Incorrect — S-waves are blocked by the surrounding liquid outer core before they can even reach the inner core.'},{t:'Seismometers melting near the epicentre',ok:false,fb:'Incorrect — surface seismometers do not melt; interior structure is deduced from wave travel paths.'},{t:'Total silence at 180° for all seismic waves',ok:false,fb:'Incorrect — P-waves ARE detected at 180°.'}] }
+];
+
+let appIdx = 0;
+function renderApplyQuestion() {
+  const item = APPLY_QS[appIdx];
+  document.getElementById('app-title').textContent = `Challenge ${appIdx + 1} of ${APPLY_QS.length}`;
+  document.getElementById('app-tag').textContent = item.tag;
+  document.getElementById('app-question').textContent = item.q;
+  document.getElementById('app-hint').textContent = STATE.tier === 'scaffolded' ? item.hint : '';
+
+  const shuffled = shuffleArray(item.opts);
+  const cBox = document.getElementById('app-choices');
+  cBox.innerHTML = '';
+  const fb = document.getElementById('app-feedback');
+  fb.className = 'feedback-box';
+  fb.innerHTML = '';
+
+  shuffled.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'choice-btn';
+    b.textContent = opt.t;
+    b.addEventListener('click', () => {
+      cBox.querySelectorAll('.choice-btn').forEach(x => x.disabled = true);
+      b.classList.add(opt.ok ? 'correct' : 'wrong');
+      fb.className = 'feedback-box ' + (opt.ok ? 'ok' : 'err');
+      fb.innerHTML = `<strong>${opt.ok ? 'Correct!' : 'Incorrect — Why?'}</strong> ${opt.fb}` +
+        (opt.ok ? '' : ' <br><button class="btn btn-sm" style="margin-top:0.5rem;" onclick="renderApplyQuestion()">Retry Question</button>');
+      recordQuizOutcome(opt.ok);
+      if (opt.ok) STATE.answeredApply[appIdx] = true;
+    });
+    cBox.appendChild(b);
+  });
+}
+
+document.getElementById('app-prev').addEventListener('click', () => { appIdx = (appIdx - 1 + APPLY_QS.length) % APPLY_QS.length; renderApplyQuestion(); });
+document.getElementById('app-next').addEventListener('click', () => { appIdx = (appIdx + 1) % APPLY_QS.length; renderApplyQuestion(); });
+
+// ---------- 9. SECTION 4: AQA EXAM-STYLE QUESTIONS (8 QUESTIONS) ----------
+const SVG_EARTH_EXAM = `<svg viewBox="0 0 360 210" width="360" height="210" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="180" cy="105" r="90" fill="#e5e7eb" stroke="#111" stroke-width="2"/>
+  <circle cx="180" cy="105" r="49" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+  <circle cx="180" cy="105" r="18" fill="#fde047" stroke="#854d0e" stroke-width="1.2"/>
+  <path d="M180,15 Q225,55 268,90" fill="none" stroke="#0284c7" stroke-width="2"/>
+  <path d="M180,15 Q210,55 245,170" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3"/>
+  <path d="M180,15 L196,60 L190,152 L202,192" fill="none" stroke="#0284c7" stroke-width="2"/>
+  <path d="M180,15 Q145,55 100,82" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <path d="M180,15 L165,60" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="180" cy="15" r="5" fill="#dc2626"/>
+  <text x="180" y="10" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">Epicentre (0°)</text>
+  <text x="180" y="142" font-size="9" font-weight="bold" text-anchor="middle" fill="#7f1d1d">Outer Core</text>
+  <text x="180" y="108" font-size="8" font-weight="bold" text-anchor="middle" fill="#111">Inner</text>
+  <text x="132" y="128" font-size="9" fill="#111">Mantle</text>
+  <text x="295" y="94" font-size="10" font-weight="bold" fill="#0284c7">Station X (80°)</text>
+  <text x="278" y="155" font-size="10" font-weight="bold" fill="#dc2626">Shadow Zone</text>
+  <text x="180" y="207" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">Station Y (175°)</text>
+</svg>`;
+
+const SVG_SEISMO_EXAM = `<svg viewBox="0 0 420 140" width="420" height="140" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="420" height="140" fill="#fff"/>
+  <line x1="40" y1="55" x2="400" y2="55" stroke="#9ca3af" stroke-dasharray="3,3"/>
+  <line x1="40" y1="110" x2="400" y2="110" stroke="#111" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#111" stroke-width="1.8" points="40,55 90,55 96,42 102,68 108,46 114,62 120,55 190,55 196,24 204,86 212,28 220,82 228,38 236,70 244,55 400,55"/>
+  <text x="95" y="22" font-size="11" font-weight="bold" fill="#0284c7">Wave A (t = 20 s)</text>
+  <text x="195" y="18" font-size="11" font-weight="bold" fill="#dc2626">Wave B (t = 55 s)</text>
+  <text x="40" y="127" font-size="10" fill="#111">0 s</text>
+  <text x="125" y="127" font-size="10" fill="#111">30 s</text>
+  <text x="215" y="127" font-size="10" fill="#111">60 s</text>
+  <text x="305" y="127" font-size="10" fill="#111">90 s</text>
+  <text x="382" y="127" font-size="10" fill="#111">120 s</text>
+</svg>`;
+
+const EXAM_QS = [
+  {
+    id:'eq1', marks:2, cmd:'State & Compare',
+    prompt:'Compare the oscillations of particles in a P-wave with the oscillations of particles in an S-wave. [2 marks]',
+    hint:'Mention longitudinal vs transverse AND parallel vs perpendicular to the direction of energy transfer.',
+    keywords:['longitudinal','parallel','transverse','perpendicular','energy'],
+    ms:[
+      'P-waves are longitudinal so oscillations are parallel to the direction of energy transfer [1]',
+      'S-waves are transverse so oscillations are perpendicular (at 90°) to the direction of energy transfer [1]'
+    ],
+    tip:'AQA Examiners penalise vague answers like "waves move up and down". Always specify oscillations relative to the direction of energy transfer.'
+  },
+  {
+    id:'eq2', marks:3, cmd:'Calculate',
+    prompt:'An earthquake occurs 640 km from a monitoring station. The P-wave travels at an average speed of 8.0 km/s. Calculate the time taken for the P-wave to reach the station. Give your answer in seconds. [3 marks]',
+    hint:'Recall s = v × t, rearrange to t = s ÷ v, and substitute carefully.',
+    keywords:['t = s / v','640','8','80','s'],
+    ms:[
+      'Correct rearrangement: t = s ÷ v (or 640 = 8.0 × t) [1]',
+      'Correct substitution: t = 640 ÷ 8.0 [1]',
+      't = 80 (s) [1]'
+    ],
+    tip:'Keep units consistent! Both 640 km and 8.0 km/s use kilometres, so no unit conversion is needed — the answer is directly in seconds.'
+  },
+  {
+    id:'eq3', marks:3, cmd:'Explain',
+    svg: SVG_EARTH_EXAM,
+    prompt:'Look at the diagram above. Explain why the paths of seismic waves curve smoothly as they travel through the Earth’s mantle. [3 marks]',
+    hint:'Link depth → density → wave speed → continuous refraction.',
+    keywords:['density','depth','speed','refract','gradual'],
+    ms:[
+      'The density (and pressure) of the solid mantle changes gradually with depth [1]',
+      'This causes the speed of the seismic waves to change gradually [1]',
+      'Resulting in continuous refraction / gradual change of direction along a curved path [1]'
+    ],
+    tip:'Students often miss the middle link ("wave speed changes"). Always write: density changes → speed changes → refracts.'
+  },
+  {
+    id:'eq4', marks:3, cmd:'Describe & Explain',
+    svg: SVG_SEISMO_EXAM,
+    prompt:'The seismogram above was recorded during an earthquake. Identify Wave A and Wave B, and explain what would happen to the time gap between them at a station further from the epicentre. [3 marks]',
+    hint:'Wave A arrives first (20 s), Wave B arrives second (55 s). Think about their relative speeds.',
+    keywords:['p-wave','s-wave','faster','larger','gap'],
+    ms:[
+      'Wave A is a P-wave and Wave B is an S-wave [1]',
+      'At a further station, the time gap between Wave A and Wave B would be larger / greater [1]',
+      'Because P-waves travel faster than S-waves, so they pull further ahead over a greater distance [1]'
+    ],
+    tip:'Always identify BOTH waves explicitly for mark 1 before describing the change in lag.'
+  },
+  {
+    id:'eq5', marks:4, cmd:'Explain',
+    svg: SVG_EARTH_EXAM,
+    prompt:'At Station Y (175°), P-waves are detected but NO S-waves are detected. Explain what this observation proves about the Earth’s structure. [4 marks]',
+    hint:'State the properties of both waves and link them directly to the state of matter of the outer core.',
+    keywords:['s-wave','transverse','liquid','outer core','p-wave','longitudinal'],
+    ms:[
+      'S-waves are transverse waves and can only travel through solids (cannot travel through liquids) [1]',
+      'Because no S-waves reach Station Y (beyond 105°), there must be a liquid layer blocking them — the liquid outer core [1]',
+      'P-waves are longitudinal waves and can travel through both solids and liquids [1]',
+      'So P-waves pass through the liquid outer core and are detected at Station Y [1]'
+    ],
+    tip:'Never say "the whole core is liquid" — specify the liquid OUTER core!'
+  },
+  {
+    id:'eq6', marks:4, cmd:'Suggest (AQA AO3)',
+    prompt:'Scientists place seismometers around a distant rocky moon. After a moonquake, S-waves are detected at EVERY angle around the moon right up to 180°, with no S-wave shadow zone. Suggest what scientists can conclude about the interior of this moon and explain your reasoning. [4 marks]',
+    hint:'Reverse the Earth logic: what does the ABSENCE of an S-wave shadow zone prove?',
+    keywords:['solid','s-wave','liquid','no shadow zone','transverse'],
+    ms:[
+      'The moon’s interior / core is completely solid (contains no liquid outer core) [1]',
+      'S-waves are transverse waves that can only travel through solids [1]',
+      'If a liquid layer were present, S-waves would be blocked and a shadow zone would form [1]',
+      'Detection of S-waves up to 180° shows they travelled unimpeded through a solid core [1]'
+    ],
+    tip:'AO3 unfamiliar-context questions reward applying standard AQA rules directly to the new data.'
+  },
+  {
+    id:'eq7', marks:6, cmd:'Explain (6-Mark Level of Response)',
+    svg: SVG_EARTH_EXAM,
+    prompt:'Explain how the study of P-waves and S-waves has provided scientists with evidence for the structure and size of the Earth’s core. [6 marks]',
+    hint:'Cover: (1) P vs S properties, (2) solid mantle curved paths, (3) S-wave shadow zone proving liquid outer core + size, (4) P-wave shadow zone refraction & solid inner core.',
+    keywords:['longitudinal','transverse','solid','liquid','outer core','inner core','refract','shadow zone','mantle'],
+    isSixMark: true,
+    levels: [
+      { lvl:'Level 3 (5–6 marks)', desc:'Clear, logical, well-structured explanation linking both P-wave and S-wave properties and shadow zones to the solid mantle, liquid outer core (and its size), and solid inner core.' },
+      { lvl:'Level 2 (3–4 marks)', desc:'Relevant physics explaining how at least one shadow zone or refraction pattern provides evidence for the liquid outer core or internal layers.' },
+      { lvl:'Level 1 (1–2 marks)', desc:'Basic statements recalling properties of P-waves or S-waves (e.g. S-waves cannot travel through liquids) without clearly linking to Earth’s structure.' }
+    ],
+    ms:[
+      'P-waves are longitudinal and travel through both solids and liquids (at different speeds); S-waves are transverse and only travel through solids [Indicative]',
+      'Both P-waves and S-waves travel through the mantle along curved paths, proving the mantle is solid with gradually increasing density (causing continuous refraction) [Indicative]',
+      'No S-waves are detected beyond ~105° (S-wave shadow zone), proving the outer core is liquid [Indicative]',
+      'The angular width/position of the S-wave shadow zone allows scientists to calculate the radius/size of the liquid outer core [Indicative]',
+      'P-waves refract abruptly at the mantle–outer core boundary as their speed drops, producing P-wave shadow zones between ~105° and ~142° [Indicative]',
+      'Weak P-waves refracted/reflected into the shadow zone and arriving earlier across the centre provide evidence for a dense solid inner core [Indicative]'
+    ],
+    tip:'AQA 6-mark secret: Always address BOTH "structure" (solid/liquid layers) AND "size" (width of the shadow zone determines core radius) to guarantee Level 3!'
+  },
+  {
+    id:'eq8', marks:6, cmd:'Compare & Explain (6-Mark Level of Response)',
+    prompt:'Compare the properties of P-waves and S-waves, and explain how seismologists use both wave types together to investigate parts of the Earth that cannot be observed directly. [6 marks]',
+    hint:'Structure in two halves: clear direct comparison of P vs S, then how detecting/missing waves at global stations maps unseen boundaries.',
+    keywords:['longitudinal','transverse','faster','slower','solid','liquid','refract','boundary','seismometer'],
+    isSixMark: true,
+    levels: [
+      { lvl:'Level 3 (5–6 marks)', desc:'Detailed comparison of P- and S-waves plus clear explanation of how global seismometer detection, refraction at boundaries, and shadow zones reveal unseen internal layers.' },
+      { lvl:'Level 2 (3–4 marks)', desc:'Accurate comparison of key properties plus some explanation of how waves reveal internal Earth layers.' },
+      { lvl:'Level 1 (1–2 marks)', desc:'Simple isolated facts about P-waves or S-waves.' }
+    ],
+    ms:[
+      'P-waves are longitudinal (oscillations parallel to energy transfer); S-waves are transverse (oscillations perpendicular to energy transfer) [Indicative]',
+      'P-waves travel faster than S-waves, arriving first at seismometers [Indicative]',
+      'P-waves travel through solids and liquids; S-waves travel only through solids [Indicative]',
+      'Humans cannot drill to the core, so seismometers placed around Earth detect waves after earthquakes [Indicative]',
+      'Sudden changes in wave speed / abrupt refraction reveal sharp boundaries between layers of different materials [Indicative]',
+      'Comparing where P-waves arrive alone vs where both or neither arrive maps the liquid outer core, solid mantle, and solid inner core [Indicative]'
+    ],
+    tip:'Use comparative connectives ("whereas", "in contrast") so examiners immediately see you answered the "Compare" command word.'
+  }
+];
+
+let examIdx = 0;
+let revealStep = 0;
+
+function renderExamNav() {
+  const nav = document.getElementById('exam-nav');
+  nav.innerHTML = EXAM_QS.map((q, i) => `
+    <button class="btn btn-sm ${i === examIdx ? 'btn-primary' : ''}" onclick="selectExamQ(${i})">
+      Q${i+1} (${q.marks}m) ${STATE.examAttempted.has(q.id) ? '✓' : ''}
+    </button>
+  `).join('');
+}
+
+window.selectExamQ = function(i) { examIdx = i; revealStep = 0; renderExamNav(); renderExamQuestion(); };
+
+document.getElementById('exam-mode-btn').addEventListener('click', function() {
+  STATE.examTeacherMode = !STATE.examTeacherMode;
+  this.textContent = STATE.examTeacherMode ? 'Mode: Teacher Classroom Reveal' : 'Mode: Student Independent';
+  this.classList.toggle('btn-primary', STATE.examTeacherMode);
+  revealStep = 0;
+  renderExamQuestion();
+});
+
+function renderExamQuestion() {
+  const q = EXAM_QS[examIdx];
+  const box = document.getElementById('exam-container');
+  let html = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.6rem;">
+      <div><span class="badge">${q.cmd}</span> <span class="badge badge-warn">${q.marks} Marks</span></div>
+      <span class="muted">Question ${examIdx + 1} of ${EXAM_QS.length}</span>
+    </div>
+    ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ''}
+    <p style="font-size:1.1rem;font-weight:700;margin:0.7rem 0;">${q.prompt}</p>
+  `;
+
+  if (!STATE.examTeacherMode) {
+    // Student Independent Mode
+    html += `
+      <div style="margin-bottom:0.6rem;">
+        <button class="btn btn-sm" onclick="document.getElementById('ex-hint').style.display='block'">Show Tier Hint</button>
+        <div id="ex-hint" style="display:${STATE.tier === 'scaffolded' ? 'block' : 'none'};margin-top:0.45rem;padding:0.6rem;background:var(--warn-soft);border-radius:8px;font-size:0.88rem;">
+          <strong>Hint:</strong> ${q.hint}
+        </div>
+      </div>
+      <textarea class="exam-textarea" id="ex-ans" placeholder="Type your AQA GCSE answer here..."></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;align-items:center;">
+        <button class="btn btn-primary btn-sm" onclick="checkExamKeyTerms()">Check AQA Key Terms</button>
+        <button class="btn btn-sm" onclick="document.getElementById('ex-ms').style.display='block'; markExamAttempted();">Reveal Mark Scheme &amp; Model Answer</button>
+        <label style="font-size:0.85rem;margin-left:auto;">Self-Mark:
+          <select class="quiz-sel" onchange="setSelfMark('${q.id}', this.value)">
+            <option value="">-- / ${q.marks} --</option>
+            ${Array.from({length: q.marks + 1}, (_, n) => `<option value="${n}" ${STATE.examSelfMarks[q.id] == n ? 'selected' : ''}>${n} / ${q.marks}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <div class="kw-pills" id="kw-pills"></div>
+      <div id="ex-ms" class="ms-box" style="display:none;">
+        ${buildMarkSchemeHTML(q, q.ms.length)}
+      </div>
+    `;
+  } else {
+    // Teacher Classroom Projection Mode
+    html += `
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.8rem 0;">
+        <button class="btn btn-primary" onclick="revealNextMS()">Reveal Next Mark Point (${revealStep} / ${q.ms.length})</button>
+        <button class="btn" onclick="revealAllMS()">Reveal All Points</button>
+        <button class="btn" onclick="document.getElementById('t-tip').style.display='block'">Show Examiner Report Tip</button>
+      </div>
+      <div class="ms-box" id="teacher-ms">
+        ${revealStep === 0 ? '<p class="muted">Click "Reveal Next Mark Point" to walk the class through the AQA mark scheme line by line.</p>' : buildMarkSchemeHTML(q, revealStep)}
+      </div>
+      <div id="t-tip" style="display:none;margin-top:0.75rem;padding:0.75rem;background:var(--warn-soft);border-radius:8px;font-size:0.9rem;">
+        <strong>AQA Examiner Tip:</strong> ${q.tip}
+      </div>
+    `;
+  }
+  box.innerHTML = html;
+}
+
+function buildMarkSchemeHTML(q, count) {
+  let out = `<h3>AQA Mark Scheme (${q.marks} Marks)</h3>`;
+  if (q.isSixMark && count >= q.ms.length) {
+    out += `<table class="data-table"><thead><tr><th>Level</th><th>AQA Level Descriptor</th></tr></thead><tbody>` +
+      q.levels.map(l => `<tr><td><strong>${l.lvl}</strong></td><td>${l.desc}</td></tr>`).join('') + `</tbody></table>`;
+  }
+  out += `<div style="margin-top:0.5rem;">` +
+    q.ms.slice(0, count).map((pt, i) => `<div class="ms-point"><strong>Point ${i+1}:</strong> ${pt}</div>`).join('') +
+    `</div><div style="margin-top:0.6rem;padding:0.6rem;background:var(--accent-soft);border-radius:8px;font-size:0.86rem;"><strong>Examiner Tip:</strong> ${q.tip}</div>`;
+  return out;
+}
+
+window.checkExamKeyTerms = function() {
+  const q = EXAM_QS[examIdx];
+  const txt = (document.getElementById('ex-ans').value || '').toLowerCase();
+  STATE.examAttempted.add(q.id);
+  renderExamNav();
+  updateMastery();
+  let hits = 0;
+  const pills = q.keywords.map(k => {
+    const found = txt.includes(k.toLowerCase());
+    if (found) hits++;
+    return `<span class="badge ${found ? 'badge-ok' : 'badge-warn'}">${found ? '✓' : '○'} ${k}</span>`;
+  }).join('');
+  document.getElementById('kw-pills').innerHTML = `<span style="font-size:0.82rem;font-weight:700;margin-right:0.3rem;">Key Terms (${hits}/${q.keywords.length}):</span>` + pills;
+  if (hits >= Math.ceil(q.keywords.length * 0.7)) celebrateCorrect();
+};
+
+window.markExamAttempted = function() {
+  STATE.examAttempted.add(EXAM_QS[examIdx].id);
+  renderExamNav();
+  updateMastery();
+};
+window.setSelfMark = function(id, val) {
+  if (val !== '') { STATE.examSelfMarks[id] = parseInt(val, 10); STATE.examAttempted.add(id); }
+  renderExamNav(); updateMastery();
+};
+window.revealNextMS = function() {
+  const q = EXAM_QS[examIdx];
+  if (revealStep < q.ms.length) revealStep++;
+  renderExamQuestion();
+};
+window.revealAllMS = function() {
+  revealStep = EXAM_QS[examIdx].ms.length;
+  renderExamQuestion();
+};
+
+// ---------- 10. SECTION 5: DYNAMIC WORKSHEET & MARK SCHEME GENERATOR ----------
+let wsData = null;
+let wsPreviewMode = 'sheet'; // 'sheet' or 'ms'
+
+function generateWorksheetData() {
+  const diff = document.getElementById('ws-diff').value;
+  const secs = Array.from(document.querySelectorAll('.ws-sec:checked')).map(c => c.value);
+
+  // Randomise definitions (4 fresh terms)
+  const pickedDefs = shuffleArray(FLASHCARDS).slice(0, 4);
+
+  // Randomise calculation numbers
+  const dist1 = [320, 480, 640, 800, 960, 1120][Math.floor(Math.random() * 6)];
+  const vP = 8.0, vS = 4.5;
+  const tP1 = (dist1 / vP).toFixed(1);
+  const tS1 = (dist1 / vS).toFixed(1);
+  const lag1 = (dist1 / vS - dist1 / vP).toFixed(1);
+
+  const dist2 = [360, 540, 720, 900][Math.floor(Math.random() * 4)];
+  const tS2 = (dist2 / vS).toFixed(0);
+
+  // Randomise station angle question
+  const angles = [
+    { deg: 35, ans: 'Both P-waves and S-waves arrive (P-wave first, S-wave second) because both pass through the solid mantle.' },
+    { deg: 120, ans: 'Neither direct P-waves nor S-waves arrive — this station is inside both shadow zones (105°–142°).' },
+    { deg: 165, ans: 'Only P-waves arrive. S-waves are blocked because transverse S-waves cannot travel through the liquid outer core.' }
+  ];
+  const pickedAngle = angles[Math.floor(Math.random() * angles.length)];
+
+  // Randomise cloze word bank (always Fisher-Yates shuffled!)
+  const clozeWords = shuffleArray(['longitudinal', 'transverse', 'solid', 'liquid', 'refraction', 'shadow zone']);
+
+  // Randomise 6-mark question
+  const sixQ = EXAM_QS[Math.random() < 0.5 ? 6 : 7];
+
+  // Randomise exoplanet puzzle
+  const exoList = [
+    { q:'Planet Zoron has seismometers around its surface. S-waves are detected all the way to 180° with no shadow zone. Deduce what this tells scientists about Planet Zoron’s core. [3 marks]',
+      ms:'Planet Zoron has a completely solid core / no liquid outer core [1]. S-waves are transverse and can only travel through solids [1]. Reaching 180° shows no liquid layer blocked them [1].' },
+    { q:'Moon Titan-X shows an S-wave shadow zone starting at 90° (wider than Earth’s 105°). Suggest what this proves about the state AND size of Titan-X’s core compared to Earth. [3 marks]',
+      ms:'Titan-X has a liquid outer core (blocking transverse S-waves) [1]. Because the S-wave shadow zone starts earlier / is wider than Earth’s [1], its liquid core takes up a larger proportion of the moon’s radius [1].' }
+  ];
+  const pickedExo = exoList[Math.floor(Math.random() * exoList.length)];
+
+  const versionCode = 'SR-' + Math.floor(1000 + Math.random() * 9000);
+  wsData = { diff, secs, pickedDefs, dist1, vP, vS, tP1, tS1, lag1, dist2, tS2, pickedAngle, clozeWords, sixQ, pickedExo, versionCode };
+  renderWorksheetPreview();
+}
+
+function buildWorksheetHTML(isMS) {
+  const d = wsData;
+  let qNum = 1;
+  let totalMarks = 0;
+  let body = '';
+
+  const header = `
+    <div style="border-bottom:3px solid #991b1b;padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div style="font-size:15pt;font-weight:900;color:#991b1b;">St Romero's Science Department</div>
+        <div style="font-size:11pt;font-weight:700;">AQA GCSE Physics (8463) — Seismic Waves ${isMS ? 'MARK SCHEME' : 'Student Worksheet'}</div>
+      </div>
+      <div style="text-align:right;font-size:9pt;">Version: <strong>${d.versionCode}</strong><br>Tier: ${d.diff.toUpperCase()}</div>
+    </div>
+    ${!isMS ? `<table style="margin-bottom:14px;"><tr><td style="width:45%;"><strong>Name:</strong></td><td style="width:28%;"><strong>Class:</strong></td><td><strong>Date:</strong></td></tr></table>` : ''}
+  `;
+
+  if (d.secs.includes('defs')) {
+    const m = d.pickedDefs.length;
+    totalMarks += m;
+    body += `<div class="ws-q"><h3>Q${qNum++}. Key Physics Definitions [${m} marks]</h3>`;
+    if (!isMS) {
+      body += `<p>Define each AQA GCSE Physics term clearly:</p>` +
+        d.pickedDefs.map((f, i) => `<p style="margin-top:6px;"><strong>${String.fromCharCode(97+i)}) ${f.term}:</strong></p><div class="ws-line"></div><div class="ws-line"></div>`).join('');
+    } else {
+      body += d.pickedDefs.map((f, i) => `<p><strong>${String.fromCharCode(97+i)}) ${f.term}:</strong> ${f.def} [1]</p>`).join('');
+    }
+    body += `</div>`;
+  }
+
+  if (d.secs.includes('table')) {
+    totalMarks += 6;
+    body += `<div class="ws-q"><h3>Q${qNum++}. Comparing P-Waves and S-Waves [6 marks]</h3>`;
+    if (!isMS) {
+      body += `<p>Complete the comparison table below${d.diff === 'scaffolded' ? ' (Word hints: longitudinal, transverse, parallel, perpendicular, solids only, solids &amp; liquids, faster, slower)' : ''}:</p>
+        <table><thead><tr><th>Property</th><th>P-Waves (Primary)</th><th>S-Waves (Secondary)</th></tr></thead>
+        <tbody>
+          <tr><td>Type of wave</td><td></td><td></td></tr>
+          <tr><td>Particle oscillation direction</td><td></td><td></td></tr>
+          <tr><td>Materials they travel through</td><td></td><td></td></tr>
+          <tr><td>Relative speed (faster/slower)</td><td></td><td></td></tr>
+        </tbody></table>`;
+    } else {
+      body += `<table><thead><tr><th>Property</th><th>P-Waves</th><th>S-Waves</th></tr></thead>
+        <tbody>
+          <tr><td>Type of wave</td><td>Longitudinal [1]</td><td>Transverse [1]</td></tr>
+          <tr><td>Oscillation direction</td><td>Parallel to energy transfer [1]</td><td>Perpendicular to energy transfer [1]</td></tr>
+          <tr><td>Materials</td><td>Solids and liquids [1]</td><td>Solids only [1]</td></tr>
+          <tr><td>Relative speed</td><td>Faster (arrives first)</td><td>Slower (arrives second)</td></tr>
+        </tbody></table>`;
+    }
+    body += `</div>`;
+  }
+
+  if (d.secs.includes('diagram')) {
+    totalMarks += 5;
+    body += `<div class="ws-q"><h3>Q${qNum++}. Earth Cross-Section &amp; Detector Prediction [5 marks]</h3>
+      <div style="text-align:center;margin:8px 0;">${SVG_EARTH_EXAM}</div>`;
+    if (!isMS) {
+      body += `<p><strong>a)</strong> State the state of matter (solid or liquid) of the mantle, outer core, and inner core. [3 marks]</p><div class="ws-line"></div>
+        <p style="margin-top:6px;"><strong>b)</strong> Predict which seismic waves arrive at an angular distance of <strong>${d.pickedAngle.deg}°</strong> from the epicentre, and explain why. [2 marks]</p><div class="ws-line"></div><div class="ws-line"></div>`;
+    } else {
+      body += `<p><strong>a)</strong> Mantle = solid [1], Outer core = liquid [1], Inner core = solid [1].</p>
+        <p><strong>b) At ${d.pickedAngle.deg}°:</strong> ${d.pickedAngle.ans} [2]</p>`;
+    }
+    body += `</div>`;
+  }
+
+  if (d.secs.includes('calc')) {
+    totalMarks += 6;
+    body += `<div class="ws-q"><h3>Q${qNum++}. Seismic Wave Calculations (s = v × t) [6 marks]</h3>`;
+    if (!isMS) {
+      body += `<p><strong>a)</strong> An earthquake occurs <strong>${d.dist1} km</strong> from a seismometer. P-waves travel at <strong>8.0 km/s</strong> and S-waves travel at <strong>4.5 km/s</strong>. Calculate the arrival time of each wave and the S–P time lag. [4 marks]</p>
+        <div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div>
+        <p style="margin-top:6px;"><strong>b)</strong> At a second station, an S-wave travelling at 4.5 km/s takes <strong>${d.tS2} s</strong> to arrive. Calculate the distance to the epicentre. [2 marks]</p>
+        <div class="ws-line"></div><div class="ws-line"></div>`;
+    } else {
+      body += `<p><strong>a)</strong> t<sub>P</sub> = ${d.dist1} ÷ 8.0 = <strong>${d.tP1} s</strong> [1]; t<sub>S</sub> = ${d.dist1} ÷ 4.5 = <strong>${d.tS1} s</strong> [1]; S–P time lag = ${d.tS1} − ${d.tP1} = <strong>${d.lag1} s</strong> [2].</p>
+        <p><strong>b)</strong> s = v × t = 4.5 × ${d.tS2} = <strong>${d.dist2} km</strong> [2].</p>`;
+    }
+    body += `</div>`;
+  }
+
+  if (d.secs.includes('cloze')) {
+    totalMarks += 7;
+    body += `<div class="ws-q"><h3>Q${qNum++}. Application &amp; Unfamiliar Context (AQA AO2/AO3) [7 marks]</h3>`;
+    if (!isMS) {
+      body += `<p><strong>a) Fill in the blanks [4 marks]</strong> ${d.diff !== 'higher' ? `(Word bank — shuffled: <em>${d.clozeWords.join(', ')}</em>)` : ''}:</p>
+        <p style="margin:6px 0;">P-waves are ______________ waves that travel through solids and liquids. S-waves are ______________ waves that only travel through solids. Curved paths in the solid mantle are caused by continuous ______________. No S-waves are detected beyond 105°, proving the outer core is ______________.</p>
+        <p style="margin-top:8px;"><strong>b)</strong> ${d.pickedExo.q}</p><div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div>`;
+    } else {
+      body += `<p><strong>a)</strong> longitudinal [1], transverse [1], refraction [1], liquid [1].</p>
+        <p><strong>b)</strong> ${d.pickedExo.ms}</p>`;
+    }
+    body += `</div>`;
+  }
+
+  if (d.secs.includes('sixmark')) {
+    totalMarks += 6;
+    body += `<div class="ws-q"><h3>Q${qNum++}. AQA Extended Response [6 marks]</h3>`;
+    if (!isMS) {
+      body += `<p><strong>${d.sixQ.prompt}</strong></p>` + Array(8).fill('<div class="ws-line"></div>').join('');
+    } else {
+      body += `<p><strong>Indicative Content (Level 3: 5–6m | Level 2: 3–4m | Level 1: 1–2m):</strong></p><ul>` +
+        d.sixQ.ms.map(m => `<li>${m}</li>`).join('') + `</ul>`;
+    }
+    body += `</div>`;
+  }
+
+  const footer = `<div style="margin-top:16px;border-top:2px solid #111;padding-top:6px;display:flex;justify-content:space-between;font-weight:700;">
+    <span>St Romero's Seismic Waves Lab — AQA 8463</span>
+    <span>Total Marks: ${isMS ? totalMarks : '____ / ' + totalMarks}</span>
+  </div>`;
+
+  return header + body + footer;
+}
+
+function renderWorksheetPreview() {
+  if (!wsData) return;
+  document.getElementById('ws-preview').innerHTML = buildWorksheetHTML(wsPreviewMode === 'ms');
+}
+
+document.getElementById('ws-refresh').addEventListener('click', generateWorksheetData);
+document.getElementById('ws-diff').addEventListener('change', generateWorksheetData);
+document.querySelectorAll('.ws-sec').forEach(c => c.addEventListener('change', generateWorksheetData));
+
+document.getElementById('ws-view-sheet').addEventListener('click', function() {
+  wsPreviewMode = 'sheet';
+  this.classList.add('btn-primary');
+  document.getElementById('ws-view-ms').classList.remove('btn-primary');
+  renderWorksheetPreview();
+});
+document.getElementById('ws-view-ms').addEventListener('click', function() {
+  wsPreviewMode = 'ms';
+  this.classList.add('btn-primary');
+  document.getElementById('ws-view-sheet').classList.remove('btn-primary');
+  renderWorksheetPreview();
+});
+
+function exportToWord(htmlInner, filename) {
+  const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>${filename}</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #000; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+    th, td { border: 1px solid #000; padding: 5px 7px; }
+    th { background: #efefef; }
+    .ws-line { border-bottom: 1px dotted #666; height: 22px; margin: 4px 0; }
+    h3 { margin-top: 14px; color: #7f1d1d; }
+  </style></head><body>${htmlInner}</body></html>`;
+  const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function printHTML(htmlInner) {
+  const stage = document.getElementById('print-stage');
+  stage.innerHTML = htmlInner;
+  window.print();
+}
+
+document.getElementById('exp-ws-doc').addEventListener('click', () => exportToWord(buildWorksheetHTML(false), `StRomeros-Seismic-Worksheet-${wsData.versionCode}.doc`));
+document.getElementById('exp-ms-doc').addEventListener('click', () => exportToWord(buildWorksheetHTML(true), `StRomeros-Seismic-MarkScheme-${wsData.versionCode}.doc`));
+document.getElementById('exp-ws-pdf').addEventListener('click', () => printHTML(buildWorksheetHTML(false)));
+document.getElementById('exp-ms-pdf').addEventListener('click', () => printHTML(buildWorksheetHTML(true)));
+
+// ---------- 11. SECTION 6: MASTERY TRACKING & COMPLETION SLIP ----------
+function calcMasteryPercent() {
+  const fc = (STATE.knownCards.size / FLASHCARDS.length) * 20;
+  const my = (STATE.clearedMyths.size / MYTHS.length) * 15;
+  const lb = (Math.min(4, STATE.labExplored.size) / 4) * 20;
+  const qz = (Math.min(12, STATE.quizCorrect) / 12) * 25;
+  const ex = (Math.min(5, STATE.examAttempted.size) / 5) * 20;
+  return Math.min(100, Math.round(fc + my + lb + qz + ex));
+}
+
+function updateMastery() {
+  const pct = calcMasteryPercent();
+  document.getElementById('mastery-fill').style.width = pct + '%';
+  document.getElementById('mastery-pct').textContent = pct + '%';
+}
+
+function renderMasterySlip() {
+  const pct = calcMasteryPercent();
+  const acc = STATE.quizAttempts ? Math.round((STATE.quizCorrect / STATE.quizAttempts) * 100) : 0;
+  const selfTotal = Object.values(STATE.examSelfMarks).reduce((a, b) => a + b, 0);
+  const tierLabel = pct >= 80 ? 'AQA Higher Mastery (Grades 7–9)' : pct >= 45 ? 'Secure Progress (Grades 5–6)' : 'Developing Foundations';
+
+  document.getElementById('slip-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${STATE.knownCards.size} / ${FLASHCARDS.length}</div><div>Flashcards Known</div></div>
+    <div class="stat-card"><div class="stat-num">${STATE.clearedMyths.size} / ${MYTHS.length}</div><div>Myths Busted</div></div>
+    <div class="stat-card"><div class="stat-num">${STATE.labExplored.size} / 4</div><div>Lab Tools Used</div></div>
+    <div class="stat-card"><div class="stat-num">${STATE.quizCorrect} (${acc}%)</div><div>Challenges Correct</div></div>
+    <div class="stat-card"><div class="stat-num">${STATE.bestStreak}</div><div>Best Streak</div></div>
+    <div class="stat-card"><div class="stat-num">${STATE.examAttempted.size} / ${EXAM_QS.length}</div><div>Exam Qs Attempted (${selfTotal}m)</div></div>
+  `;
+  document.getElementById('slip-verdict').innerHTML = `
+    <strong>Overall Mastery: ${pct}% — ${tierLabel}</strong><br>
+    <span class="muted">Complete flashcards, bust misconceptions, explore the Seismic Lab, test yourself, and attempt AQA exam questions to reach 100%.</span>
+  `;
+}
+
+document.getElementById('btn-print-slip').addEventListener('click', () => {
+  const name = document.getElementById('stu-name').value || '______________________';
+  const cls = document.getElementById('stu-class').value || '________';
+  const dt = document.getElementById('stu-date').value || new Date().toISOString().slice(0, 10);
+  const pct = calcMasteryPercent();
+  const acc = STATE.quizAttempts ? Math.round((STATE.quizCorrect / STATE.quizAttempts) * 100) : 0;
+  const selfTotal = Object.values(STATE.examSelfMarks).reduce((a, b) => a + b, 0);
+
+  const slipHTML = `
+    <div style="border:3px solid #991b1b;padding:24px;border-radius:10px;">
+      <div style="border-bottom:2px solid #991b1b;padding-bottom:10px;margin-bottom:14px;">
+        <h1 style="margin:0;font-size:18pt;">St Romero's Seismic Waves Lab — Completion Certificate</h1>
+        <p style="margin:4px 0 0;">AQA GCSE Physics (8463) • Topic 4.6.1.5: Waves for Detection and Exploration</p>
+      </div>
+      <table>
+        <tr><td><strong>Student Name:</strong> ${escapeHTML(name)}</td><td><strong>Class:</strong> ${escapeHTML(cls)}</td><td><strong>Date:</strong> ${escapeHTML(dt)}</td></tr>
+      </table>
+      <h2 style="margin-top:16px;">Independent Learning Evidence Summary</h2>
+      <table>
+        <tr><th>Activity Area</th><th>Achievement</th></tr>
+        <tr><td>AQA Key Word Flashcards Mastered</td><td><strong>${STATE.knownCards.size} / ${FLASHCARDS.length}</strong></td></tr>
+        <tr><td>AQA Misconceptions Cleared</td><td><strong>${STATE.clearedMyths.size} / ${MYTHS.length}</strong></td></tr>
+        <tr><td>Interactive Seismic Lab Activities Completed</td><td><strong>${STATE.labExplored.size} / 4</strong></td></tr>
+        <tr><td>Predict, Apply &amp; Test Score (Accuracy &amp; Streak)</td><td><strong>${STATE.quizCorrect} correct (${acc}% accuracy, best streak: ${STATE.bestStreak})</strong></td></tr>
+        <tr><td>AQA Exam-Style Questions Attempted</td><td><strong>${STATE.examAttempted.size} / ${EXAM_QS.length} (Self-assessed: ${selfTotal} marks)</strong></td></tr>
+        <tr><td><strong>Overall AQA Mastery Progress</strong></td><td><strong>${pct}%</strong></td></tr>
+      </table>
+      <p style="margin-top:20px;font-size:10pt;">Teacher Sign-Off: ____________________________ &nbsp;&nbsp;&nbsp; Date: ______________</p>
+    </div>`;
+  printHTML(slipHTML);
+});
+
+// ---------- 12. INITIALISE APP ----------
+document.getElementById('stu-date').value = new Date().toISOString().slice(0, 10);
+renderFlashcards();
+renderMyths();
+initStationList();
+resizeEarthCanvas();
+drawLagCanvas();
+newTriQuake();
+renderPredictQuestion();
+buildDropdownQuiz();
+renderApplyQuestion();
+renderExamNav();
+renderExamQuestion();
+generateWorksheetData();
+updateMastery();
+requestAnimationFrame(animateLoop);
+</script>
+</body>
+</html>
